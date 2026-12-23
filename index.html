@@ -1,1555 +1,1371 @@
 <!doctype html>
 <html lang="en" data-mode="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Serevo — Find Your Calm</title>
-    <title>Serevo — Find Your Calm</title>
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="description" content="Serevo is a calm space for breathing, journaling, mood tracking and one tiny next step a day. Now on Google Play." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap"
-      rel="stylesheet"
-    />
-        <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serevo — Find Your Calm</title>
+<meta name="description" content="Serevo is a calm space for breathing, journaling, mood tracking and one tiny next step a day. Now on Google Play.">
+<meta name="theme-color" content="#0b1122">
+<link rel="canonical" href="https://serevo.org/">
 
-      /* ── EXACT ThemeContext tokens ── */
-      :root[data-mode="dark"] {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #334155;
-        --accent: #6ee7b7;
-        --accentSoft: #064e3b;
-        --inputBg: #1e293b;
-        --placeholder: #64748b;
-        --completeBg: #065f46;
-        --positive: #34d399;
-        --negative: #ef4444;
-        --progressFill: #60a5fa;
-        --danger: #ef4444;
-        --streakFire: #fbbf24;
-        --dimmed: #94a3b8;
-        --primary: #60a5fa;
-        --warning: #f87171;
-        --border-rgb: 51, 65, 85;
-        --accent-rgb: 110, 231, 183;
-      }
-      :root[data-mode="light"] {
-        --bg: #f6f7f4;
-        --card: #ffffff;
-        --text: #111111;
-        --muted: #9ca3af;
-        --border: #e5e7eb;
-        --accent: #3b5c4a;
-        --accentSoft: #e6efea;
-        --inputBg: #ffffff;
-        --placeholder: #9ca3af;
-        --completeBg: #3b5c4a33;
-        --positive: #10b981;
-        --negative: #ef4444;
-        --progressFill: #3b82f6;
-        --danger: #ef4444;
-        --streakFire: #f59e0b;
-        --dimmed: #9ca3af;
-        --primary: #3b82f6;
-        --warning: #f43f5e;
-        --border-rgb: 229, 231, 235;
-        --accent-rgb: 59, 92, 74;
-      }
+<!-- Link previews (upload og-image.png next to this file) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serevo">
+<meta property="og:title" content="Serevo — Find Your Calm">
+<meta property="og:description" content="A calm space for breathing, journaling, mood tracking and one tiny next step a day.">
+<meta property="og:url" content="https://serevo.org/">
+<meta property="og:image" content="https://serevo.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serevo: the quiet space your mind deserves">
+<meta name="twitter:card" content="summary_large_image">
 
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: "Outfit", sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        overflow-x: hidden;
-        cursor: none;
-        transition: background 0.4s, color 0.4s;
-        -webkit-font-smoothing: antialiased;
-      }
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..600&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Serevo","operatingSystem":"Android","applicationCategory":"HealthApplication","url":"https://serevo.org/","installUrl":"https://play.google.com/store/apps/details?id=com.serevo.mobile","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>
+  /* Apply the saved theme before the first paint */
+  document.documentElement.classList.add("js");
+  try { var m = localStorage.getItem("serevo-theme"); if (m) document.documentElement.dataset.mode = m; } catch (e) {}
+</script>
 
-      /* ── Custom cursor ── */
-      .cursor {
-        position: fixed;
-        width: 8px;
-        height: 8px;
-        background: var(--accent);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: width 0.3s, height 0.3s;
-        mix-blend-mode: difference;
-      }
-      .cursor-ring {
-        position: fixed;
-        width: 36px;
-        height: 36px;
-        border: 1px solid rgba(var(--accent-rgb), 0.4);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9998;
-        transform: translate(-50%, -50%);
-        transition: width 0.3s, height 0.3s, border-color 0.3s;
-      }
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --bg:#0b1122;--text:#eef2f8;--muted:#a2aec5;--line:rgba(162,174,197,.16);--line2:rgba(162,174,197,.34);
+  --panel:rgba(19,28,51,.86);--glass:rgba(19,28,51,.55);
+  --mint:#6ee7b7;--peri:#93b4ff;--dawn:#ffc48a;--rose:#ffa3ba;--on-mint:#05261c;
+  --serif:"Playfair","Playfair Display",Georgia,serif;
+  --sans:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:clamp(1.25rem,4vw,3rem);
+  color-scheme:dark;
+}
+:root[data-mode=light]{
+  --bg:#f4f6f1;--text:#141b17;--muted:#525d57;--line:rgba(28,52,40,.12);--line2:rgba(28,52,40,.26);
+  --panel:rgba(255,255,255,.9);--glass:rgba(255,255,255,.6);
+  --mint:#2c5a45;--peri:#3a5fbf;--dawn:#a85a1c;--rose:#ab3b62;--on-mint:#f4f6f1;
+  color-scheme:light;
+}
+:root[data-tod=morning]{--tod:var(--dawn)}
+:root[data-tod=day]{--tod:var(--mint)}
+:root[data-tod=evening]{--tod:var(--rose)}
+:root[data-tod=night]{--tod:var(--peri)}
 
-      /* ── Nav ── */
-      nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 500;
-        padding: 1.5rem 3rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .nav-bg {
-        position: absolute;
-        inset: 0;
-        background: transparent;
-        backdrop-filter: blur(0px);
-        border-bottom: 1px solid transparent;
-        transition: all 0.5s;
-      }
-      nav.scrolled .nav-bg {
-        background: rgba(var(--border-rgb), 0.08);
-        backdrop-filter: blur(24px);
-        border-bottom-color: rgba(var(--border-rgb), 0.4);
-      }
-      .nav-logo {
-        font-family: "Playfair Display", serif;
-        font-size: 1.5rem;
-        font-weight: 400;
-        color: var(--accent);
-        text-decoration: none;
-        letter-spacing: 0.06em;
-        position: relative;
-        z-index: 1;
-      }
-      .nav-links {
-        display: flex;
-        gap: 2.5rem;
-        list-style: none;
-        position: relative;
-        z-index: 1;
-      }
-      .nav-links a {
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.8rem;
-        font-weight: 400;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        transition: color 0.25s;
-      }
-      .nav-links a:hover {
-        color: var(--accent);
-      }
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:6.5rem;background:var(--bg);interpolate-size:allow-keywords}
+body{font:300 1.0625rem/1.7 var(--sans);color:var(--text);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:var(--mint)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.45rem,5.2vw,4.5rem);letter-spacing:-.022em;margin-bottom:1.1rem}
+.wrap{width:min(1180px,100% - 2 * var(--gutter));margin-inline:auto}
+.sec{padding-block:clamp(5rem,13vh,9.5rem)}
+.lead{color:var(--muted);max-width:34rem;font-size:1.125rem}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:50;background:var(--mint);color:var(--on-mint);padding:.6rem 1.1rem;border-radius:99px}
+.skip:focus{top:1rem}
 
-      /* ── Theme toggle ── */
-      .theme-btn {
-        position: relative;
-        z-index: 1;
-        background: rgba(var(--border-rgb), 0.3);
-        border: 1px solid rgba(var(--border-rgb), 0.6);
-        border-radius: 50px;
-        padding: 0.45rem 1rem;
-        color: var(--muted);
-        font-size: 0.75rem;
-        font-weight: 400;
-        letter-spacing: 0.08em;
-        cursor: none;
-        transition: all 0.25s;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-      .theme-btn:hover {
-        color: var(--text);
-        border-color: var(--accent);
-      }
-      .theme-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent);
-        display: inline-block;
-        transition: transform 0.4s;
-      }
+/* ---------- Sky and motes ---------- */
+.sky,#motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.sky{z-index:-2;overflow:hidden}
+#motes{z-index:-1;display:block}
+.glow{position:absolute;inset:-10%}
+.aurora{background:
+  radial-gradient(42% 42% at 74% 42%,color-mix(in srgb,var(--tod,var(--mint)) 15%,transparent),transparent 70%),
+  radial-gradient(38% 40% at 10% 85%,color-mix(in srgb,var(--peri) 13%,transparent),transparent 70%),
+  radial-gradient(60% 40% at 40% -4%,color-mix(in srgb,var(--peri) 11%,transparent),transparent 70%)}
+.dusk{opacity:0;background:
+  radial-gradient(55% 45% at 50% 50%,color-mix(in srgb,var(--rose) 11%,transparent),transparent 70%),
+  radial-gradient(48% 45% at 86% 14%,color-mix(in srgb,var(--peri) 15%,transparent),transparent 70%)}
+.dawn{opacity:0;background:
+  radial-gradient(70% 48% at 50% 96%,color-mix(in srgb,var(--dawn) 30%,transparent),transparent 72%),
+  radial-gradient(42% 30% at 50% 84%,color-mix(in srgb,var(--rose) 22%,transparent),transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-      /* ── Noise ── */
-      .noise {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        opacity: 0.025;
-        pointer-events: none;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        background-size: 200px 200px;
-      }
+/* ---------- Navigation ---------- */
+.nav{position:fixed;z-index:30;top:max(.75rem,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(960px,100% - 1.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem .5rem .45rem 1.25rem;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 68%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.nav a{text-decoration:none}
+.logo{display:flex;align-items:center;gap:.6rem;font:italic 400 1.5rem/1 var(--serif);color:var(--text)}
+.logo i{width:.75rem;height:.75rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--mint) 45%,var(--peri));box-shadow:0 0 14px var(--mint);animation:box 16s ease-in-out infinite}
+@keyframes box{0%,100%{scale:.72}25%,50%{scale:1.18}75%{scale:.72}}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);font-size:.93rem;font-weight:400;transition:color .25s}
+.nav-links a:hover{color:var(--text)}
+.nav-end{display:flex;align-items:center;gap:.45rem}
+.nav-cta{display:inline-flex;align-items:center;height:2.6rem;padding:0 1.15rem;border-radius:99px;background:var(--mint);color:var(--on-mint);font-size:.9rem;font-weight:500;white-space:nowrap}
+.icon-btn{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:border-color .25s}
+.icon-btn:hover{border-color:var(--line2)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.i-moon,:root[data-mode=light] .i-sun{display:none}
+:root[data-mode=light] .i-moon{display:block}
+.menu-btn{display:none}
+.menu-btn span,.menu-btn span::before{display:block;width:16px;height:1.5px;background:currentColor;transition:.3s}
+.menu-btn span{position:relative;translate:0 -3px}
+.menu-btn span::before{content:"";position:absolute;top:6px}
+.menu-btn[aria-expanded=true] span{translate:0 0;rotate:45deg}
+.menu-btn[aria-expanded=true] span::before{top:0;rotate:-90deg}
+.menu{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.35rem;padding:6rem 2rem 2rem;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.open{opacity:1;visibility:visible}
+.menu>a:not(.btn){font:italic 400 2.5rem/1.5 var(--serif);color:var(--text);text-decoration:none}
+.menu .btn{margin-top:2rem}
 
-      /* ── Hero ── */
-      .hero {
-        min-height: 100vh;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        padding: 0 3rem;
-        gap: 4rem;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero-left {
-        padding-top: 6rem;
-        position: relative;
-        z-index: 2;
-      }
-      .hero-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.4rem 1rem;
-        border: 1px solid rgba(var(--accent-rgb), 0.25);
-        border-radius: 50px;
-        background: var(--accentSoft);
-        font-size: 0.72rem;
-        font-weight: 400;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 2rem;
-        opacity: 0;
-        animation: rise 1s 0.2s ease forwards;
-      }
-      .tag-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-        animation: blink 2s ease-in-out infinite;
-      }
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.3; }
-      }
-      .hero-title {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(2.8rem, 5vw, 4.8rem);
-        font-weight: 400;
-        line-height: 1.08;
-        letter-spacing: -0.015em;
-        margin-bottom: 1.75rem;
-        opacity: 0;
-        animation: rise 1s 0.4s ease forwards;
-        color: var(--text);
-      }
-      .hero-title span {
-        color: var(--accent);
-        font-style: italic;
-      }
-      .hero-desc {
-        font-size: 1rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.85;
-        max-width: 400px;
-        margin-bottom: 2.5rem;
-        opacity: 0;
-        animation: rise 1s 0.6s ease forwards;
-      }
-      .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        opacity: 0;
-        animation: rise 1s 0.8s ease forwards;
-      }
-      .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.85rem 1.75rem;
-        background: var(--accent);
-        border-radius: 50px;
-        color: var(--bg);
-        font-size: 0.85rem;
-        font-weight: 500;
-        text-decoration: none;
-        letter-spacing: 0.04em;
-        transition: all 0.3s;
-        border: none;
-        cursor: none;
-        white-space: nowrap;
-      }
-      .btn-primary:hover {
-        opacity: 0.88;
-        transform: translateY(-2px);
-      }
-      .btn-ghost {
-        font-size: 0.82rem;
-        font-weight: 400;
-        color: var(--muted);
-        text-decoration: none;
-        letter-spacing: 0.04em;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 2px;
-        transition: color 0.25s, border-color 0.25s;
-        cursor: none;
-        white-space: nowrap;
-      }
-      .btn-ghost:hover {
-        color: var(--text);
-        border-color: var(--muted);
-      }
+/* ---------- Buttons ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:3.35rem;padding:.7rem 1.75rem;border-radius:99px;border:1px solid transparent;font:500 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--mint);color:var(--on-mint);box-shadow:0 12px 40px -16px var(--mint)}
+.btn-main:hover{box-shadow:0 18px 55px -12px var(--mint)}
+.btn-soft{border-color:var(--line2);color:var(--text);background:var(--glass)}
+.btn-soft:hover{border-color:var(--mint)}
+.btn-soft i{width:.65rem;height:.65rem;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 24%,transparent);animation:box 16s ease-in-out infinite}
 
-      /* ── Orb ── */
-      .hero-right {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        padding-top: 6rem;
-        opacity: 0;
-        animation: rise 1.2s 0.5s ease forwards;
-      }
-      .orb-wrap {
-        position: relative;
-        width: 380px;
-        height: 380px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .orb-ring {
-        position: absolute;
-        border-radius: 50%;
-        border: 1px solid rgba(var(--accent-rgb), 0.08);
-        animation: orbRotate 20s linear infinite;
-      }
-      .orb-ring:nth-child(1) { width: 100%; height: 100%; border-color: rgba(var(--accent-rgb), 0.07); }
-      .orb-ring:nth-child(2) { width: 80%; height: 80%; border-color: rgba(var(--accent-rgb), 0.12); animation-direction: reverse; animation-duration: 15s; }
-      .orb-ring:nth-child(3) { width: 60%; height: 60%; border-color: rgba(var(--accent-rgb), 0.18); animation-duration: 10s; }
-      .orb-dot {
-        position: absolute;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-        top: 0;
-        left: 50%;
-        transform: translate(-50%, -50%);
-      }
-      @keyframes orbRotate {
-        from { transform: rotate(0); }
-        to { transform: rotate(360deg); }
-      }
-      .orb-core {
-        width: 180px;
-        height: 180px;
-        border-radius: 50%;
-        background: var(--accentSoft);
-        border: 1px solid rgba(var(--accent-rgb), 0.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        z-index: 2;
-        animation: orbPulse 5s ease-in-out infinite;
-      }
-      @keyframes orbPulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.06); }
-      }
-      .orb-text {
-        font-family: "Playfair Display", serif;
-        font-size: 0.85rem;
-        font-style: italic;
-        color: var(--accent);
-        letter-spacing: 0.08em;
-        text-align: center;
-        line-height: 1.8;
-      }
-      .orb-num {
-        display: block;
-        font-family: "Playfair Display", serif;
-        font-size: 2.8rem;
-        font-style: normal;
-        color: var(--accent);
-        line-height: 1;
-        margin-bottom: 0.2rem;
-      }
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:center;gap:2rem;padding-block:7.5rem 4rem}
+h1{font-size:clamp(3rem,6.5vw,6rem);line-height:.99;letter-spacing:-.032em;margin-bottom:1.75rem}
+h1 em{display:block;font-style:italic}
+.hero .actions{margin-top:2.25rem}
+.note{margin-top:1.15rem;color:var(--muted);font-size:.9rem;font-weight:400}
+.hero-copy>*{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-copy>.lead{animation-delay:.18s}
+.hero-copy>.actions{animation-delay:.3s}
+.hero-copy>.note{animation-delay:.42s}
+@keyframes rise{from{opacity:0;translate:0 28px;filter:blur(10px)}}
+.orb{position:relative;width:100%;max-width:560px;aspect-ratio:1;justify-self:end}
+.cue{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.25rem;text-align:center;text-shadow:0 0 22px var(--bg),0 0 8px var(--bg),0 0 4px var(--bg)}
+.cue b{font:italic 400 clamp(1.6rem,2.7vw,2.5rem)/1.2 var(--serif)}
+.cue span{color:var(--muted);font-variant-numeric:tabular-nums;font-size:1.15rem;font-weight:400}
+.orb-note{position:absolute;left:0;right:0;bottom:-1.75rem;text-align:center;color:var(--muted);font-size:.9rem;font-weight:400}
+.no-gl .orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--mint) 45%,transparent),color-mix(in srgb,var(--peri) 22%,transparent) 45%,transparent 70%);animation:box 16s ease-in-out infinite}
 
-      /* ── Marquee ── */
-      .marquee-wrap {
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        overflow: hidden;
-        padding: 1rem 0;
-        background: var(--card);
-      }
-      .marquee-track {
-        display: flex;
-        gap: 4rem;
-        width: max-content;
-        animation: marqueeScroll 30s linear infinite;
-      }
-      .marquee-track span {
-        font-size: 0.75rem;
-        font-weight: 300;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--muted);
-        white-space: nowrap;
-      }
-      .marquee-track span.accent {
-        color: var(--accent);
-      }
-      @keyframes marqueeScroll {
-        from { transform: translateX(0); }
-        to { transform: translateX(-50%); }
-      }
+/* ---------- The loud mind ---------- */
+.say{padding-block:9rem}
+.js .say{height:250vh;padding:0}
+.js .say .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
+.say p{font:400 clamp(1.95rem,4.3vw,3.75rem)/1.34 var(--serif);letter-spacing:-.012em;max-width:19em;margin-inline:auto;padding-inline:var(--gutter);text-align:center;text-shadow:0 0 30px var(--bg),0 0 12px var(--bg)}
+.say span{transition:opacity .6s}
+.js .say span{opacity:.12}
+.js .say span.on{opacity:1}
 
-      /* ── Sections ── */
-      .section {
-        padding: 8rem 3rem;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-      .label {
-        font-size: 0.7rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 1rem;
-        font-weight: 400;
-      }
-      .big-title {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(2rem, 3.5vw, 3rem);
-        font-weight: 400;
-        line-height: 1.2;
-        margin-bottom: 1rem;
-        color: var(--text);
-      }
-      .big-title em {
-        color: var(--accent);
-        font-style: italic;
-      }
-      .sub {
-        font-size: 0.95rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.85;
-        max-width: 500px;
-        margin-bottom: 4rem;
-      }
+/* ---------- Four practices ---------- */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem}
+.step{min-height:95vh;min-height:95svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.js .step{opacity:.2;transition:opacity .6s}
+.js .step.on{opacity:1}
+.step h3{font-style:italic;font-size:clamp(3.2rem,6.6vw,6.2rem);line-height:1;letter-spacing:-.03em;margin-bottom:1.25rem;padding-right:.1em;color:var(--hue)}
+.step p{color:var(--muted);max-width:26rem;font-size:1.15rem;text-shadow:0 0 16px var(--bg),0 0 6px var(--bg)}
+.step .btn{margin-top:1.75rem}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
 
-      /* ── Features ── */
-      #features {
-        border-top: 1px solid var(--border);
-      }
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1px;
-        background: var(--border);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        overflow: hidden;
-      }
-      .feat {
-        background: var(--card);
-        padding: 3rem;
-        transition: background 0.4s;
-        position: relative;
-        overflow: hidden;
-      }
-      .feat:hover {
-        background: var(--inputBg);
-      }
-      .feat-num {
-        font-family: "Playfair Display", serif;
-        font-size: 3.5rem;
-        font-weight: 400;
-        font-style: italic;
-        color: var(--border);
-        line-height: 1;
-        margin-bottom: 1.5rem;
-        transition: color 0.4s;
-      }
-      .feat:hover .feat-num {
-        color: rgba(var(--accent-rgb), 0.3);
-      }
-      .feat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        border: 1px solid rgba(var(--accent-rgb), 0.25);
-        background: var(--accentSoft);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 1.5rem;
-      }
-      .feat-icon svg {
-        width: 22px;
-        height: 22px;
-        stroke: var(--accent);
-        fill: none;
-        stroke-width: 1.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .feat-title {
-        font-family: "Playfair Display", serif;
-        font-size: 1.4rem;
-        font-weight: 400;
-        margin-bottom: 0.75rem;
-        color: var(--text);
-      }
-      .feat-desc {
-        font-size: 0.88rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.8;
-      }
-      .feat-tag {
-        display: inline-block;
-        margin-top: 1.5rem;
-        padding: 0.3rem 0.9rem;
-        border: 1px solid rgba(var(--accent-rgb), 0.25);
-        background: var(--accentSoft);
-        border-radius: 50px;
-        font-size: 0.7rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
+.phone{--w:300px;position:relative;flex:none;width:var(--w);aspect-ratio:9/18.6;padding:9px;border-radius:50px;background:linear-gradient(150deg,#3b476b,#0b0f1d 22%,#070a14 78%,#313c5d);box-shadow:0 60px 100px -45px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.07),0 0 100px -34px color-mix(in srgb,var(--mint) 55%,transparent);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+:root[data-mode=light] .phone{background:linear-gradient(150deg,#e3e8e0,#2c342f 20%,#232a25 80%,#cbd3ca);box-shadow:0 60px 100px -55px rgba(20,44,30,.6)}
+.screens{position:relative;height:100%;border-radius:42px;overflow:hidden;isolation:isolate;background:linear-gradient(170deg,color-mix(in srgb,var(--bg) 90%,var(--peri)),var(--bg) 55%)}
+.screens::before{content:"";position:absolute;z-index:3;top:11px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#05070d}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:4.25rem 1.35rem 1.5rem;text-align:center;opacity:0;scale:1.07;transition:opacity .7s,scale .9s cubic-bezier(.2,.7,.2,1)}
+.screen.on{opacity:1;scale:1}
+.screen::before{content:attr(data-time);position:absolute;top:.8rem;left:1.5rem;font:500 .74rem/1 var(--sans)}
+.screen::after{content:"";position:absolute;top:.85rem;right:1.55rem;width:18px;height:8px;border-radius:2px;background:linear-gradient(90deg,currentColor 70%,transparent 70%);outline:1px solid color-mix(in srgb,currentColor 45%,transparent);outline-offset:1.5px;opacity:.65}
+.screen small{color:var(--muted);font-size:.82rem;font-weight:400}
+.screen h4{font-size:1.6rem;line-height:1.25}
+.screen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 
-      /* ── Stats ── */
-      .stats-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1px;
-        background: var(--border);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        overflow: hidden;
-        margin-top: 2rem;
-      }
-      .stat {
-        background: var(--card);
-        padding: 2.5rem 2rem;
-        text-align: center;
-      }
-      .stat-num {
-        font-family: "Playfair Display", serif;
-        font-size: 2.8rem;
-        font-weight: 400;
-        color: var(--positive);
-        line-height: 1;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-      .stat-label {
-        font-size: 0.78rem;
-        font-weight: 300;
-        color: var(--muted);
-        letter-spacing: 0.08em;
-      }
+.halo{position:relative;width:170px;aspect-ratio:1;margin:1.6rem 0 1rem}
+.halo i{position:absolute;inset:0;border-radius:50%}
+.halo i:nth-child(1){border:1px solid var(--line2);scale:calc(.82 + var(--b,.5) * .24)}
+.halo i:nth-child(2){background:color-mix(in srgb,var(--mint) 14%,transparent);scale:calc(.62 + var(--b,.5) * .3)}
+.halo i:nth-child(3){background:radial-gradient(circle at 36% 30%,#eafff7,#6ee7b7 36%,#7ea6ff 95%);scale:calc(.36 + var(--b,.5) * .3);box-shadow:0 0 55px -8px var(--mint)}
+.seg{display:flex;gap:.2rem;margin-top:auto;padding:.22rem;border-radius:99px;border:1px solid var(--line)}
+.seg span{padding:.32rem .72rem;border-radius:99px;font-size:.74rem;font-weight:400;color:var(--muted)}
+.seg .sel{background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--text)}
 
-      /* ── Steps ── */
-      #how {
-        border-top: 1px solid var(--border);
-      }
-      .steps {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        overflow: hidden;
-      }
-      .step {
-        display: grid;
-        grid-template-columns: 64px 1fr;
-        border-bottom: 1px solid var(--border);
-        transition: background 0.3s;
-      }
-      .step:last-child {
-        border-bottom: none;
-      }
-      .step:hover {
-        background: var(--card);
-      }
-      .step-num-col {
-        padding: 2rem;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        border-right: 1px solid var(--border);
-      }
-      .step-n {
-        font-family: "Playfair Display", serif;
-        font-size: 0.9rem;
-        font-style: italic;
-        color: var(--muted);
-      }
-      .step-body {
-        padding: 2rem 2.5rem;
-      }
-      .step-title {
-        font-family: "Playfair Display", serif;
-        font-size: 1.2rem;
-        font-weight: 400;
-        margin-bottom: 0.5rem;
-        color: var(--text);
-      }
-      .step-desc {
-        font-size: 0.88rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.8;
-      }
+.s-write{align-items:stretch;text-align:left}
+.paper{flex:1;min-height:0;padding:1.1rem;border-radius:22px;background:color-mix(in srgb,var(--peri) 8%,transparent);border:1px solid var(--line);font:italic 400 1.08rem/1.8 var(--serif)}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:text-bottom;background:var(--peri);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pill{align-self:center;padding:.55rem 1.7rem;border-radius:99px;background:var(--peri);color:var(--bg);font-size:.85rem;font-weight:500}
 
-      /* ── Legal ── */
-      .legal-full {
-        border-top: 1px solid var(--border);
-        padding: 7rem 3rem;
-        max-width: 800px;
-        margin: 0 auto;
-      }
-      .legal-date {
-        font-size: 0.78rem;
-        color: var(--muted);
-        margin-bottom: 3rem;
-        font-weight: 300;
-        letter-spacing: 0.04em;
-      }
-      .legal-body h2 {
-        font-family: "Playfair Display", serif;
-        font-size: 1.1rem;
-        font-weight: 400;
-        color: var(--text);
-        margin: 2.5rem 0 0.75rem;
-        padding-bottom: 0.6rem;
-        border-bottom: 1px solid var(--border);
-      }
-      .legal-body p {
-        font-size: 0.88rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.85;
-        margin-bottom: 0.75rem;
-      }
-      .legal-body a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-      .legal-body ul {
-        list-style: none;
-        padding-left: 1rem;
-        margin-bottom: 0.75rem;
-      }
-      .legal-body ul li {
-        font-size: 0.88rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.85;
-        padding-left: 1.25rem;
-        position: relative;
-        margin-bottom: 0.25rem;
-      }
-      .legal-body ul li::before {
-        content: "—";
-        position: absolute;
-        left: 0;
-        color: var(--accent);
-      }
+.chart{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:190px auto;gap:.6rem 7px;width:100%;margin-top:2rem}
+.chart i{align-self:end;height:calc(var(--h) * 100%);border-radius:9px;background:linear-gradient(var(--rose),var(--peri));transform-origin:bottom}
+.on .chart i{animation:grow 1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n) * 70ms)}
+@keyframes grow{from{transform:scaleY(0)}}
+.chart b{font:400 .7rem var(--sans);color:var(--muted)}
 
-      /* ── Contact ── */
-      #contact {
-        border-top: 1px solid var(--border);
-        padding: 8rem 3rem;
-        max-width: 1200px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 6rem;
-      }
-      .contact-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 3rem;
-        position: relative;
-        overflow: hidden;
-      }
-      .contact-card::before {
-        content: "";
-        position: absolute;
-        top: -60px;
-        right: -60px;
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(var(--accent-rgb), 0.08) 0%, transparent 70%);
-      }
-      .contact-glyph {
-        font-family: "Playfair Display", serif;
-        font-size: 4rem;
-        font-style: italic;
-        color: var(--border);
-        line-height: 1;
-        margin-bottom: 1.5rem;
-        display: block;
-      }
-      .contact-card p {
-        font-size: 0.88rem;
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.8;
-        margin-bottom: 2rem;
-      }
-      .contact-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        color: var(--accent);
-        font-size: 1rem;
-        font-weight: 400;
-        text-decoration: none;
-        letter-spacing: 0.02em;
-        border-bottom: 1px solid rgba(var(--accent-rgb), 0.25);
-        padding-bottom: 4px;
-        transition: border-color 0.25s, gap 0.25s;
-        word-break: break-all;
-      }
-      .contact-link:hover {
-        border-color: var(--accent);
-        gap: 1rem;
-      }
-      .contact-link svg {
-        width: 16px;
-        height: 16px;
-        stroke: var(--accent);
-        fill: none;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        flex-shrink: 0;
-      }
+.s-intend{background:linear-gradient(transparent 38%,color-mix(in srgb,var(--rose) 16%,transparent) 62%,color-mix(in srgb,var(--dawn) 42%,transparent))}
+.dawnscape{position:absolute;left:0;right:0;bottom:0;height:46%;overflow:hidden}
+.dawnscape i{position:absolute}
+.sun{left:50%;bottom:22%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,#fff5e6,#ffc48a 46%,rgba(255,163,186,.55) 64%,transparent 71%)}
+.on .sun{animation:sunrise 3.4s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes sunrise{from{translate:0 80px;opacity:.15}}
+.land{left:-30%;right:-30%;bottom:-48%;height:88%;border-radius:50%;background:color-mix(in srgb,var(--bg) 88%,var(--peri))}
 
-      /* ── Footer ── */
-      footer {
-        border-top: 1px solid var(--border);
-        padding: 2.5rem 3rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 1rem;
-        background: var(--card);
-      }
-      .footer-logo {
-        font-family: "Playfair Display", serif;
-        font-size: 1.1rem;
-        color: var(--muted);
-        text-decoration: none;
-        letter-spacing: 0.06em;
-      }
-      .footer-links {
-        display: flex;
-        gap: 2rem;
-        list-style: none;
-        flex-wrap: wrap;
-      }
-      .footer-links a {
-        font-size: 0.76rem;
-        color: var(--muted);
-        text-decoration: none;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        transition: color 0.25s;
-      }
-      .footer-links a:hover {
-        color: var(--accent);
-      }
-      .footer-copy {
-        font-size: 0.76rem;
-        color: var(--placeholder);
-        letter-spacing: 0.05em;
-      }
+.phone.mini{--w:min(262px,68vw);display:none;margin:3rem auto 0}
 
-      /* ── Pill badge ── */
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.3rem 0.9rem;
-        border-radius: 50px;
-        background: var(--completeBg);
-        border: 1px solid rgba(var(--accent-rgb), 0.2);
-        font-size: 0.7rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--positive);
-      }
+/* ---------- Stuck? Start ---------- */
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(1.75rem,5vw,4.25rem);border-radius:40px;background:var(--panel);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.9rem}
+.chips button{min-height:2.8rem;padding:.5rem 1.15rem;border-radius:99px;border:1px solid var(--line2);font-size:.95rem;font-weight:400;transition:background-color .25s,border-color .25s,color .25s}
+.chips button:hover{border-color:var(--mint)}
+.chips button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--on-mint)}
+.out{min-height:20rem;display:flex;flex-direction:column;justify-content:center}
+.tangle{width:100%;height:auto;margin-bottom:1.5rem;overflow:visible}
+.tangle path{fill:none;stroke:url(#ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tangle .dot{fill:var(--mint);opacity:0;transition:opacity .4s}
+.tangle .ping{fill:none;stroke:var(--mint);opacity:0}
+.tangle.clear .dot{opacity:1}
+.tangle.clear .ping{animation:ping 1.6s ease-out}
+@keyframes ping{0%{opacity:.9;r:6}100%{opacity:0;r:26}}
+.out small{color:var(--muted);font-weight:400;font-size:.85rem}
+.out strong{display:block;font:400 clamp(1.6rem,2.6vw,2.1rem)/1.3 var(--serif);margin:.4rem 0 .9rem}
+.out p{color:var(--muted)}
+.in{animation:in .7s ease}
+@keyframes in{from{opacity:0;filter:blur(8px);translate:0 8px}}
 
-      /* ── Reveal ── */
-      .reveal {
-        opacity: 0;
-        transform: translateY(28px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
-      }
-      .reveal.in {
-        opacity: 1;
-        transform: none;
-      }
-      .reveal-delay-1 { transition-delay: 0.1s; }
-      .reveal-delay-2 { transition-delay: 0.2s; }
-      .reveal-delay-3 { transition-delay: 0.3s; }
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(24px); }
-        to { opacity: 1; transform: none; }
-      }
+/* ---------- Rhythm ---------- */
+.rhythm{--p:0;position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:4.5rem;counter-reset:s}
+.rhythm::before,.rhythm::after{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--line2)}
+.rhythm::after{top:-.5px;height:2px;width:calc(var(--p) * 100%);background:linear-gradient(90deg,var(--mint),var(--peri),var(--dawn))}
+.rhythm li{counter-increment:s;position:relative;padding:2.6rem 1.75rem 0 0;color:var(--muted)}
+.rhythm li::before{content:counter(s);position:absolute;z-index:1;top:-1.15rem;left:0;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:var(--bg);font:italic 400 1.1rem var(--serif);color:var(--muted);transition:background-color .4s,color .4s,box-shadow .4s,border-color .4s}
+.rhythm li.lit::before{background:var(--mint);border-color:var(--mint);color:var(--on-mint);box-shadow:0 0 28px -4px var(--mint)}
+.rhythm h3{color:var(--text);font-size:1.45rem;margin-bottom:.5rem}
 
-      /* ==========================================================
-         MOBILE RESPONSIVE FIXES (Everything below this line)
-         ========================================================== */
-      @media (max-width: 800px) {
-        /* Nav adjustments */
-        nav {
-          padding: 1.25rem 1.5rem;
-        }
-        .nav-links {
-          display: none; /* Hide desktop links on mobile */
-        }
+/* ---------- Promises ---------- */
+.promise{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--line)}
+.promise div{padding:3.75rem 1rem;color:var(--muted)}
+.promise div+div{border-left:1px solid var(--line)}
+.promise b{display:block;margin-bottom:.6rem;font:italic 300 clamp(3.4rem,7.5vw,6.4rem)/1.15 var(--serif);color:var(--mint)}
 
-        /* Hero section stacking */
-        .hero {
-          grid-template-columns: 1fr; /* Stack columns vertically */
-          padding: 7rem 1.5rem 4rem;
-          gap: 3rem;
-          text-align: center;
-        }
-        .hero-left {
-          padding-top: 0;
-        }
-        .hero-desc {
-          margin: 0 auto 2.5rem; /* Center the description */
-        }
-        .hero-actions {
-          justify-content: center;
-          flex-direction: column; /* Stack buttons vertically */
-          gap: 1rem;
-        }
-        .btn-primary, .btn-ghost {
-          width: 100%; /* Full width buttons */
-          justify-content: center;
-          text-align: center;
-        }
-        .btn-ghost {
-          border-bottom: none;
-          padding: 0.5rem;
-        }
-        .hero-right {
-          padding-top: 0;
-        }
-        .orb-wrap {
-          width: 280px;
-          height: 280px;
-        }
-        .orb-core {
-          width: 130px;
-          height: 130px;
-        }
+/* ---------- Pricing ---------- */
+.toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin-top:1.25rem;padding:5px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}
+.toggle::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--mint);transition:translate .5s cubic-bezier(.3,1.25,.4,1)}
+.toggle[data-i="1"]::before{translate:100% 0}
+.toggle button{position:relative;min-height:2.6rem;padding:.4rem 1.3rem;border-radius:99px;font-weight:500;font-size:.93rem;white-space:nowrap;transition:color .3s}
+.toggle button[aria-pressed=true]{color:var(--on-mint)}
+.toggle small{margin-left:.45rem;font-weight:400;font-size:.78rem;opacity:.82}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;margin-top:2.25rem}
+.plan{padding:clamp(1.75rem,4vw,3rem);border-radius:32px;border:1px solid var(--line);background:var(--panel)}
+.plan.plus{border-color:color-mix(in srgb,var(--mint) 50%,transparent);background:radial-gradient(90% 70% at 100% 0,color-mix(in srgb,var(--peri) 20%,transparent),transparent 60%),radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--mint) 19%,transparent),transparent 60%),var(--panel);box-shadow:0 40px 100px -55px color-mix(in srgb,var(--mint) 70%,transparent)}
+.plan h3{font-size:1.6rem;font-style:italic}
+.amt{margin:.6rem 0 .25rem;font:400 clamp(3.2rem,6vw,4.5rem)/1.2 var(--serif)}
+.amt span{display:inline-block}
+.amt small{font:300 1.05rem var(--sans);color:var(--muted)}
+#pn{min-height:3.4em}
+.plan ul{list-style:none;margin-top:1.75rem}
+.plan li{position:relative;padding:.75rem 0 .75rem 1.9rem;border-top:1px solid var(--line)}
+.plan li::before{content:"";position:absolute;left:.3rem;top:1.1rem;width:6px;height:11px;border:solid var(--mint);border-width:0 1.5px 1.5px 0;rotate:45deg}
+.fine{font-size:.88rem;color:var(--muted);margin-top:1.15rem}
+#pricing .btn{margin-top:2rem}
 
-        /* General Section spacing */
-        .section {
-          padding: 4rem 1.5rem;
-        }
-        .sub {
-          margin-bottom: 2rem;
-        }
+/* ---------- Questions ---------- */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem;align-items:start}
+.faq h2{position:sticky;top:7rem}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem 0;font:400 1.4rem/1.35 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor 0 0) center/14px 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 14px no-repeat;transition:rotate .35s}
+details[open] summary::after{rotate:45deg}
+details p{color:var(--muted);max-width:40rem;padding-bottom:1.5rem}
+details::details-content{block-size:0;overflow:clip;transition:block-size .45s cubic-bezier(.2,.7,.2,1),content-visibility .45s allow-discrete}
+details[open]::details-content{block-size:auto}
 
-        /* Features Grid - Change to 1 column */
-        .features-grid {
-          grid-template-columns: 1fr;
-          border-radius: 16px;
-        }
-        .feat {
-          padding: 2rem; /* Reduce padding for mobile */
-        }
+/* ---------- Sunrise ---------- */
+.finale{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(7rem,16vh,11rem)}
+.finale h2{font-size:clamp(3.2rem,9vw,7.5rem);line-height:1.02;letter-spacing:-.032em;margin-bottom:.75rem;padding-inline:var(--gutter)}
+.finale>.lead{padding-inline:var(--gutter)}
+.finale .actions{justify-content:center;margin-top:2.25rem;padding-inline:var(--gutter)}
+.qr{display:flex;align-items:center;gap:1.1rem;margin-top:2rem;padding:.75rem 1.4rem .75rem .75rem;max-width:23rem;border:1px solid var(--line);border-radius:24px;background:var(--glass);text-align:left;font-size:.9rem;line-height:1.55;color:var(--muted);font-weight:400}
+.qr svg{flex:none;width:132px;height:132px;padding:12px;border-radius:15px;background:#fff;color:#0b1122}
+.sunrise{width:100%;height:46vh;height:46svh;min-height:300px;margin-top:auto}
 
-        /* Stats Row - Change to 1 column */
-        .stats-row {
-          grid-template-columns: 1fr;
-          border-radius: 16px;
-        }
-        .stat {
-          padding: 2rem 1rem;
-        }
+/* ---------- Contact and legal ---------- */
+#contact{text-align:center}
+#contact .lead{margin-inline:auto}
+.mail{display:inline-block;margin-top:2rem;font:italic 400 clamp(1.7rem,5vw,3.6rem)/1.3 var(--serif);overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:.22em}
+.legal-full{width:min(760px,100% - 2 * var(--gutter));margin-inline:auto;padding:4rem 0;border-top:1px solid var(--line)}
+.legal-full .label,.legal-date{color:var(--muted);font-size:.85rem}
+.legal-full .big-title{font:400 clamp(2rem,4vw,2.6rem)/1.2 var(--serif)}
+.legal-body h2{font-size:1.3rem;letter-spacing:0;margin:2.5rem 0 .75rem}
+.legal-body p,.legal-body li{color:var(--muted);font-size:.95rem;margin-bottom:.6rem}
+.legal-body ul,.legal-body ol{padding-left:1.2rem}
 
-        /* Steps - Adjust padding */
-        .step {
-          grid-template-columns: 40px 1fr;
-        }
-        .step-num-col {
-          padding: 1.5rem 0.5rem;
-        }
-        .step-body {
-          padding: 1.5rem 1.25rem;
-        }
+/* ---------- Footer ---------- */
+footer{padding-bottom:max(2rem,env(safe-area-inset-bottom))}
+.wordmark{width:min(860px,90vw);height:min(300px,32vw);margin:3rem auto 2rem}
+.no-gl .wordmark::after{content:"Serevo";display:block;text-align:center;font:italic 400 min(14rem,26vw)/1.3 var(--serif);color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;padding-top:2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:400}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--text)}
 
-        /* Contact - Change to 1 column and adjust padding */
-        #contact {
-          grid-template-columns: 1fr;
-          padding: 4rem 1.5rem;
-          gap: 2rem;
-          text-align: center;
-        }
-        .contact-card {
-          padding: 2rem 1.5rem;
-        }
-        .contact-glyph {
-          font-size: 3rem;
-        }
+/* ---------- Guided breathing ---------- */
+.session{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:var(--bg);color:var(--text);overflow:hidden}
+.session[open]{display:flex;flex-direction:column}
+.session::backdrop{background:var(--bg)}
+.in-session,.in-session body{overflow:hidden}
+.s-top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:max(1rem,env(safe-area-inset-top)) var(--gutter) 0}
+.s-top p{font:italic 400 1.45rem var(--serif)}
+.s-stage{flex:1;min-height:0;display:grid;place-items:center}
+.s-orb{position:relative;width:min(78vw,56vh,520px);width:min(78vw,56dvh,520px);aspect-ratio:1}
+.s-orb>*{position:absolute;inset:0}
+.s-core{border-radius:50%;background:radial-gradient(circle closest-side,color-mix(in srgb,var(--mint) 26%,transparent),transparent);scale:calc(.45 + var(--b,0) * .55)}
+.s-orb svg{width:100%;height:100%;rotate:-90deg;overflow:visible}
+.s-orb circle{fill:none;stroke:var(--line);stroke-width:.6}
+.s-orb .prog{stroke:var(--mint);stroke-width:1.1;stroke-linecap:round}
+.s-cue{display:grid;place-content:center;justify-items:center;text-align:center;text-shadow:0 0 22px var(--bg),0 0 10px var(--bg),0 0 4px var(--bg)}
+.s-cue b{font:italic 400 clamp(2.2rem,6vw,3.4rem)/1.2 var(--serif)}
+.s-cue span{min-height:2.6rem;font-size:1.5rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.s-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem;padding:0 var(--gutter)}
+.s-seg{display:flex;padding:4px;border-radius:99px;border:1px solid var(--line);background:var(--glass)}
+.s-seg button,.s-sound{min-height:2.6rem;padding:.35rem 1.1rem;border-radius:99px;font-size:.92rem;font-weight:400}
+.s-seg button[aria-pressed=true]{background:var(--mint);color:var(--on-mint)}
+.s-sound{border:1px solid var(--line);background:var(--glass)}
+.s-sound[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.s-foot{padding:1rem var(--gutter) max(1.25rem,env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:.86rem;font-weight:400}
+.s-done{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:5rem 1.5rem 2rem;text-align:center;background:color-mix(in srgb,var(--bg) 82%,transparent);animation:in .8s ease}
+.s-done[hidden]{display:none}
+.s-done h3{font-size:clamp(2.2rem,6vw,3.6rem)}
+.s-done .actions{justify-content:center;margin-top:.75rem}
 
-        /* Legal sections - Adjust padding */
-        .legal-full {
-          padding: 4rem 1.5rem;
-        }
+/* ---------- Smaller screens ---------- */
+@media (max-width:1060px){ .nav-links{gap:1.25rem} }
+@media (max-width:860px){
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .hero{grid-template-columns:minmax(0,1fr);align-content:center;gap:2.25rem;text-align:center;padding-block:5.75rem 3rem}
+  .orb{order:-1;justify-self:center;width:min(70vw,34vh,380px);width:min(70vw,34svh,380px)}
+  .hero .lead{margin-inline:auto}
+  .hero .actions{justify-content:center}
+  .orb-note{bottom:-1.9rem;font-size:.82rem}
+  h1{font-size:clamp(2.75rem,11.8vw,4.6rem)}
+  .story{display:block}
+  .stick{display:none}
+  .js .step{opacity:1}
+  .step{min-height:0;align-items:center;text-align:center;padding-block:3.5rem}
+  .step p{margin-inline:auto}
+  .phone.mini{display:block}
+  .start{grid-template-columns:minmax(0,1fr)}
+  .rhythm{grid-template-columns:1fr;margin-top:3rem;margin-left:1.2rem}
+  .rhythm::before,.rhythm::after{width:1px;height:100%}
+  .rhythm::after{top:0;left:-.5px;width:2px;height:calc(var(--p) * 100%);background:linear-gradient(var(--mint),var(--peri),var(--dawn))}
+  .rhythm li{padding:0 0 2.5rem 2.5rem}
+  .rhythm li::before{top:-.3rem;left:-1.15rem}
+  .promise{grid-template-columns:1fr}
+  .promise div{padding-block:2.5rem}
+  .promise div+div{border-left:0;border-top:1px solid var(--line)}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .faq{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .faq h2{position:static}
+  .qr{display:none}
+}
+@media (max-width:420px){
+  .nav{padding-left:1rem}
+  .nav-cta{padding:0 .85rem}
+  .toggle button{padding:.4rem .9rem}
+  .toggle small{display:none}
+}
+@media (pointer:coarse){ .qr{display:none} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .say{height:auto;padding-block:9rem}
+  .js .say .pin{position:static;height:auto}
+  .js .say span{opacity:1}
+}
+</style>
+</head>
 
-        /* Footer - Stack vertically */
-        footer {
-          flex-direction: column;
-          gap: 1.5rem;
-          padding: 2rem 1.5rem;
-          text-align: center;
-        }
-        .footer-links {
-          justify-content: center;
-          gap: 1rem;
-        }
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-        /* Disable custom cursor on touch devices */
-        body {
-          cursor: auto;
-        }
-        .cursor,
-        .cursor-ring {
-          display: none !important;
-        }
-      }
+<div class="sky" aria-hidden="true">
+  <div class="glow aurora"></div>
+  <div class="glow dusk"></div>
+  <div class="glow dawn"></div>
+  <div class="grain"></div>
+</div>
+<canvas id="motes" aria-hidden="true"></canvas>
 
-      /* Extra small device adjustments */
-      @media (max-width: 400px) {
-        .hero-title {
-          font-size: 2.2rem;
-        }
-        .orb-wrap {
-          width: 220px;
-          height: 220px;
-        }
-        .orb-core {
-          width: 100px;
-          height: 100px;
-        }
-        .orb-num {
-          font-size: 2rem;
-        }
-        .contact-link {
-          font-size: 0.85rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="noise"></div>
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-ring" id="cring"></div>
-
-    <nav id="nav">
-      <div class="nav-bg"></div>
-      <a href="#" class="nav-logo">Serevo</a>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
-        <span class="theme-dot" id="themeDot"></span>
-        <span id="themeLabel">Dark</span>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="logo"><i aria-hidden="true"></i>Serevo</a>
+    <div class="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+    <div class="nav-end">
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.serevo.mobile" target="_blank" rel="noopener">Get the app</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500Z"/></svg>
       </button>
-    </nav>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </nav>
+  <div class="menu" id="menu">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.serevo.mobile" target="_blank" rel="noopener">Get it on Google Play</a>
+  </div>
+</header>
 
-    <section class="hero">
-      <div class="hero-left">
-        <div class="hero-tag">
-          <span class="tag-dot"></span>Now on Google Play
-        </div>
-        <h1 class="hero-title">
-          The quiet space<br />your mind <span>deserves</span>
-        </h1>
-        <p class="hero-desc">
-          Breathing, journaling, mood tracking, and daily intentions — four
-          gentle practices, one mindful app. Includes optional AI features: a
-          next-step helper and guided journal sessions. The AI is not a person
-          or a therapist.
-        </p>
-        <div class="hero-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.serevo.mobile" class="btn-primary" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5 3l14 9-14 9V3z" />
-            </svg>
-            Get it on Google Play
-          </a>
-          <a href="#features" class="btn-ghost">Explore features →</a>
-        </div>
-      </div>
-      <div class="hero-right">
-        <div class="orb-wrap">
-          <div class="orb-ring"><div class="orb-dot"></div></div>
-          <div class="orb-ring"><div class="orb-dot"></div></div>
-          <div class="orb-ring"><div class="orb-dot"></div></div>
-          <div class="orb-core">
-            <div class="orb-text">
-              <span class="orb-num">4</span>minutes a day
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<main id="main">
 
-    <div class="marquee-wrap">
-      <div class="marquee-track">
-        <span>Mindful breathing</span><span class="accent">·</span>
-        <span>Guided journaling</span><span class="accent">·</span>
-        <span>Mood patterns</span><span class="accent">·</span>
-        <span>Daily intentions</span><span class="accent">·</span>
-        <span>Inner calm</span><span class="accent">·</span>
-        <span>Your data, your account</span><span class="accent">·</span>
-        <span>Built with care</span><span class="accent">·</span>
-        <span>Mindful breathing</span><span class="accent">·</span>
-        <span>Guided journaling</span><span class="accent">·</span>
-        <span>Mood patterns</span><span class="accent">·</span>
-        <span>Daily intentions</span><span class="accent">·</span>
-        <span>Inner calm</span><span class="accent">·</span>
-        <span>Your data, your account</span><span class="accent">·</span>
-        <span>Built with care</span><span class="accent">·</span>
-      </div>
+<section class="hero wrap" id="top">
+  <div class="hero-copy">
+    <h1>The quiet space <em>your mind deserves</em></h1>
+    <p class="lead">Breathing, journaling, mood tracking, and daily intentions — four gentle practices, one mindful app. Includes optional AI features: a next-step helper and guided journal sessions. The AI is not a person or a therapist.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.serevo.mobile" target="_blank" rel="noopener">Get it on Google Play</a>
+      <button class="btn btn-soft" type="button" data-breathe><i aria-hidden="true"></i>Breathe with me</button>
+    </div>
+    <p class="note">Free to use. Plus is optional.</p>
+  </div>
+  <div class="orb" id="orb">
+    <div class="cue" aria-hidden="true"><b id="phase">Breathe in</b><span id="count">1</span></div>
+    <p class="orb-note"><span id="greet"></span> Box breathing, one slow round.</p>
+  </div>
+</section>
+
+<section class="say" id="say-sec">
+  <div class="pin"><p id="say">Your mind has been loud all day. Give it four quiet minutes to breathe, write, notice how you feel, and choose one small thing to do next.</p></div>
+</section>
+
+<section class="wrap sec" id="features">
+  <h2>Four practices, one quiet place</h2>
+  <p class="lead">Built around four gentle habits that compound over time. Just a few minutes a day to feel the difference.</p>
+  <div class="story">
+    <div>
+      <article class="step on" style="--hue:var(--mint)">
+        <h3>Breathe</h3>
+        <p>Box breathing, 4-7-8, and custom sessions guided by soft visuals. Settle any time, anywhere.</p>
+        <button class="btn btn-soft" type="button" data-breathe><i aria-hidden="true"></i>Try one minute now</button>
+      </article>
+      <article class="step" style="--hue:var(--peri)">
+        <h3>Write</h3>
+        <p>A private space to write freely. Optional gentle prompts, zero judgment. Export or delete your entries any time.</p>
+      </article>
+      <article class="step" style="--hue:var(--rose)">
+        <h3>Notice</h3>
+        <p>Log how you feel in seconds. See weekly and monthly patterns. Learn what lifts you and what quietly drains you.</p>
+      </article>
+      <article class="step" style="--hue:var(--dawn)">
+        <h3>Intend</h3>
+        <p>Begin each morning with one clear intention. Not a task list, but a direction to move in.</p>
+      </article>
     </div>
 
-    <section class="section" id="features">
-      <div class="reveal"><p class="label">What you get</p></div>
-      <div class="reveal reveal-delay-1">
-        <h2 class="big-title">Four practices.<br /><em>One sanctuary.</em></h2>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <p class="sub">
-          Built around four gentle habits that compound over time — with
-          Start, guided sessions and the weekly review on Plus. Just a few
-          minutes a day to feel the difference.
-        </p>
-      </div>
-      <div class="features-grid reveal">
-        <div class="feat">
-          <div class="feat-num">01</div>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 3" />
-            </svg>
-          </div>
-          <h3 class="feat-title">Breathing</h3>
-          <p class="feat-desc">
-            Box breathing, 4-7-8, and custom sessions guided by soft visuals.
-            Slow, guided breathing to help you settle — any time, anywhere.
-          </p>
-          <span class="feat-tag">Calm on demand</span>
+    <!-- To use real app screenshots, put <img src="/screens/breathe.png" alt=""> inside each .screen below -->
+    <div class="stick" aria-hidden="true">
+      <div class="phone" id="phone"><div class="screens">
+        <div class="screen s-breathe on" data-time="7:14">
+          <small>Box breathing</small>
+          <div class="halo"><i></i><i></i><i></i></div>
+          <h4 class="js-phase">Breathe in</h4>
+          <div class="seg"><span class="sel">Box</span><span>4-7-8</span><span>Custom</span></div>
         </div>
-        <div class="feat">
-          <div class="feat-num">02</div>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-              />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-            </svg>
-          </div>
-          <h3 class="feat-title">Journaling</h3>
-          <p class="feat-desc">
-            A private space to write freely. Optional gentle prompts, zero
-            judgment. Your entries are saved in your private account, and you can export or delete them any time.
-          </p>
-          <span class="feat-tag">Yours to delete</span>
+        <div class="screen s-write" data-time="22:06">
+          <small>Tonight</small>
+          <h4>What felt heavy today?</h4>
+          <p class="paper"><span class="typed">The deadline, mostly. And I skipped lunch. Tomorrow I eat first.</span><b class="caret"></b></p>
+          <span class="pill">Save entry</span>
         </div>
-        <div class="feat">
-          <div class="feat-num">03</div>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-            </svg>
-          </div>
-          <h3 class="feat-title">Mood Tracking</h3>
-          <p class="feat-desc">
-            Log your emotional state in seconds. See weekly and monthly
-            patterns. Learn what lifts you — and what quietly drains you.
-          </p>
-          <span class="feat-tag">Know yourself</span>
-        </div>
-        <div class="feat">
-          <div class="feat-num">04</div>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
-          <h3 class="feat-title">Intentions</h3>
-          <p class="feat-desc">
-            Begin each morning with one clear intention. A quiet anchor for your
-            day — not a task list, but a direction to move in. Simple. Powerful.
-          </p>
-          <span class="feat-tag">Purposeful days</span>
-        </div>
-        <div class="feat">
-          <div class="feat-num">05</div>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24">
-              <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-          </div>
-          <h3 class="feat-title">Start</h3>
-          <p class="feat-desc">
-            Say what's swirling. Get one tiny step and an if-then plan for what
-            usually gets in the way. Part of Plus.
-          </p>
-          <span class="feat-tag">One next step</span>
-        </div>
-      </div>
-      <p class="sub reveal" style="margin-top: 2rem; margin-bottom: 0; max-width: 100%">
-        Plus also includes guided journal sessions, pattern insights across
-        your entries, and a weekly review of your last 7 days.
-      </p>
-      <div class="stats-row reveal">
-        <div class="stat">
-          <span class="stat-num">4 min</span
-          ><span class="stat-label">Designed for short daily sessions</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">Yours</span
-          ><span class="stat-label">Export or delete your data any time</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">0 ads</span
-          ><span class="stat-label">No ads. We never sell your data.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <div class="reveal"><p class="label">The practice</p></div>
-      <div class="reveal reveal-delay-1">
-        <h2 class="big-title">Simple by <em>design</em></h2>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <p class="sub">
-          No pressure to perform. Just a quiet rhythm you can return to any
-          time.
-        </p>
-      </div>
-      <div class="steps reveal">
-        <div class="step">
-          <div class="step-num-col"><span class="step-n">i</span></div>
-          <div class="step-body">
-            <h3 class="step-title">Open Serevo, any time</h3>
-            <p class="step-desc">
-              Morning, lunch break, before bed — whenever you have two minutes
-              and want to return to yourself.
-            </p>
+        <div class="screen s-notice" data-time="18:30">
+          <small>Last 7 days</small>
+          <h4>How you’ve felt</h4>
+          <div class="chart">
+            <i style="--h:.40;--n:0"></i><i style="--h:.55;--n:1"></i><i style="--h:.35;--n:2"></i><i style="--h:.65;--n:3"></i><i style="--h:.60;--n:4"></i><i style="--h:.85;--n:5"></i><i style="--h:.75;--n:6"></i>
+            <b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>
           </div>
         </div>
-        <div class="step">
-          <div class="step-num-col"><span class="step-n">ii</span></div>
-          <div class="step-body">
-            <h3 class="step-title">Choose your practice</h3>
-            <p class="step-desc">
-              Breathe, write, check in with your mood, or set an intention. Each
-              is a self-contained moment — use one or all four.
-            </p>
-          </div>
+        <div class="screen s-intend" data-time="6:45">
+          <small>Morning intention</small>
+          <h4>Today I’ll go gently.</h4>
+          <div class="dawnscape"><i class="sun"></i><i class="land"></i></div>
         </div>
-        <div class="step">
-          <div class="step-num-col"><span class="step-n">iii</span></div>
-          <div class="step-body">
-            <h3 class="step-title">Watch patterns emerge</h3>
-            <p class="step-desc">
-              Over days and weeks, your mood timeline and journal history
-              quietly reveal what's working. Awareness you can act on.
-            </p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num-col"><span class="step-n">iv</span></div>
-          <div class="step-body">
-            <h3 class="step-title">Make it a ritual</h3>
-            <p class="step-desc">
-              Consistency beats intensity. Even two minutes a day adds up.
-Serevo grows with you.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </div></div>
+    </div>
+  </div>
+</section>
 
-    <div class="legal-full" id="privacy">
-      <p class="label">Legal</p>
-      <h2 class="big-title" style="margin-bottom: 0.5rem">Privacy Policy</h2>
-      <p class="legal-date">Effective: November 13, 2026 · Last updated: November 19, 2026</p>
-      <div class="legal-body">
-        <p>
-          This Privacy Policy explains what information the Serevo app ("Serevo",
-          "we", "us") collects, why, who it is shared with, and the choices you
-          have. Serevo is operated by <strong>Xondamir Risboyev</strong>.
-          Contact us at
-          <a href="mailto:support@serevo.org">support@serevo.org</a>.
-        </p>
-
-        <h2>What Serevo is, and is not</h2>
-        <p>
-          Serevo is a wellness and coaching tool. It is not therapy, medical advice
-          or an emergency service. The AI is not a person or a therapist.
-          If you are in danger or thinking about harming yourself, contact your
-          local emergency number. findahelpline.com lists free helplines by
-          country.
-        </p>
-
-        <h2>Who can use Serevo</h2>
-        <p>
-          Serevo is for people aged 18 and over. We do not knowingly collect
-          information from anyone under 18. If you believe a person under 18 has
-          used Serevo, contact us and we will delete their account.
-        </p>
-
-        <h2>Information we collect</h2>
-        <ul>
-          <li>Account: email, name, and how you sign in. If you add a profile picture, it stays on your device and is not uploaded to us.</li>
-          <li>What you add: moods and notes, journal entries and saved sessions, daily intentions and obstacles, and activity and progress data.</li>
-          <li>How Start is used: simple events such as a step was shown, accepted or finished, without the text you wrote.</li>
-          <li>App usage analytics: which features you use (for example, a mood was logged, breathing was completed, the paywall was viewed), plus basic device and app information. We collect this through Google Firebase Analytics. We never send the text of your journal entries or what you type into Start.</li>
-          <li>AI use counts: how many AI requests you made today, so daily limits work.</li>
-          <li>Subscription: your Plus subscription status. Payments are handled by Google Play.</li>
-          <li>Error reports: when the app has a problem, we record the screen, error message, app version and platform, linked to your account, so we can fix bugs.</li>
-          <li>On your device: settings, reminders, today's plan, your parked list, and your saved weekly review and insights.</li>
-        </ul>
-        <p>
-          Moods, journal entries and intentions can be sensitive. We use them
-          only to run your account and the features you choose, never for
-          advertising.
-        </p>
-
-        <h2>How we use it</h2>
-        <ul>
-          <li>To provide the app: sign-in, saving your entries, showing your history.</li>
-          <li>To write AI replies and write-ups when you use the AI features.</li>
-          <li>To keep daily AI limits fair.</li>
-          <li>To send the sign-in code and essential service messages.</li>
-          <li>To fix bugs, keep the service secure, and prevent abuse.</li>
-          <li>To manage your trial and subscription.</li>
-          <li>To understand which features are used so we can improve the app.</li>
-        </ul>
-
-        <h2>AI features</h2>
-        <p>
-          Serevo's AI features are Start (turns what you type into one small next
-          step), guided journal sessions, pattern insights and the weekly review.
-          They are optional. Serevo asks before first use, and you can turn them
-          off any time in Settings, then Data &amp; Privacy.
-        </p>
-        <p>
-          When you use one, the text it needs is sent through our server to
-          Anthropic (United States), which writes the reply:
-        </p>
-        <ul>
-          <li>Start: what you type, your energy and mood for the day, and a few short notes about recent check-ins. We do not store the text you type into Start.</li>
-          <li>Guided sessions: your messages in the session, plus short excerpts from your five most recent entries to open the conversation.</li>
-          <li>Pattern insights and weekly review: your recent entries (up to 20 for insights, up to 14 for the review). Entries with crisis wording are not used for these.</li>
-        </ul>
-        <p>
-          Anthropic's commercial terms say it does not train its models on this
-          content. It deletes inputs and outputs within about 30 days, and may
-          keep them longer if a message is flagged for misuse or the law requires
-          it. The AI is not a person or a therapist, and it can be wrong.
-        </p>
-
-        <h2>Who we share it with</h2>
-        <p>We do not sell your information and we do not show ads. We use these service providers:</p>
-        <ul>
-          <li>Supabase: database, sign-in and the emailed sign-in code. Our database is hosted in Mumbai, India.</li>
-          <li>Anthropic: the replies for the AI features (United States).</li>
-          <li>RevenueCat and Google Play: subscriptions. RevenueCat keeps a customer record that is not removed when you delete your account.</li>
-          <li>Google Firebase: app usage analytics, as described above.</li>
-          <li>Google or Facebook, only if you choose to sign in with them. They tell us your name and email. We have turned off advertising ID collection and automatic event logging for the Facebook sign-in tool.</li>
-        </ul>
-        <p>We may also disclose information if the law requires it or to protect people's safety.</p>
-
-        <h2>International transfers</h2>
-        <p>
-          Your information is processed in India and the United States. We rely on
-          our providers' standard contractual safeguards for these transfers.
-        </p>
-
-        <h2>Keeping and deleting your data</h2>
-        <p>
-          We keep your information while your account exists. In the app, go to
-          Settings, then Data and Privacy, to export your data (JSON) or delete
-          your account. Deleting your account removes your account and the data
-          linked to it from our database and wipes the app's data on your phone.
-          Backups kept by our hosting provider and Anthropic's short retention
-          period may keep copies for a limited time. Deleting your account does not
-          cancel a Plus subscription: cancel it in Google Play. See
-          <a href="#delete-account">Delete Your Account</a>.
-        </p>
-
-        <h2>Your rights</h2>
-        <p>
-          You can access, export, correct and delete your information in the app or
-          by emailing us. If you are in the EU, UK or a similar region, you may
-          also object to or restrict some processing, and you can complain to your
-          local data protection authority.
-        </p>
-
-        <h2>Security</h2>
-        <p>
-          Data is encrypted in transit, and our database provider encrypts stored
-          data. No system is perfectly secure, so please protect your sign-in.
-        </p>
-
-        <h2>Changes</h2>
-        <p>
-          If we change this policy in a way that matters, we will update the date
-          above and tell you in the app.
-        </p>
-
-        <h2>Contact us</h2>
-        <p>
-          Questions or requests:
-          <a href="mailto:support@serevo.org">support@serevo.org</a>. We aim to
-          reply within 48 hours.
-        </p>
+<section class="wrap sec" aria-labelledby="start-h">
+  <div class="start" id="start">
+    <div>
+      <h2 id="start-h">Stuck? Start.</h2>
+      <p class="lead">Say what’s swirling. Get one tiny step and an if-then plan for what usually gets in the way. Plus also includes guided journal sessions, pattern insights and a weekly review.</p>
+      <div class="chips" role="group" aria-label="Pick an example">
+        <button type="button" aria-pressed="true" data-s="Open just one of them. Read the first line." data-i="If I want to switch, then I write the other thing down and come back.">Too much to do</button>
+        <button type="button" aria-pressed="false" data-s="Make the file and type a bad title." data-i="If it feels silly, then I keep going for two minutes anyway.">Can’t begin</button>
+        <button type="button" aria-pressed="false" data-s="Put your phone in another room." data-i="If I get up to fetch it, then I take three slow breaths first.">Phone keeps winning</button>
       </div>
     </div>
-
-    <div class="legal-full" id="terms">
-      <p class="label">Legal</p>
-      <h2 class="big-title" style="margin-bottom: 0.5rem">Terms of Service</h2>
-      <p class="legal-date">Effective: November 13, 2026 · Last updated: November 19, 2026</p>
-      <div class="legal-body">
-        <p>By creating an account or using Serevo you agree to these terms and to our <a href="#privacy">Privacy Policy</a>. If you do not agree, please do not use Serevo.</p>
-
-        <h2>1. Who can use Serevo</h2>
-        <p>You must be 18 or older. You are responsible for your account and for keeping your sign-in secure, and you agree to give accurate information.</p>
-
-        <h2>2. Not medical advice</h2>
-        <p>Serevo is a wellness and coaching tool. It does not diagnose, treat, cure or prevent any condition, and it is not therapy. Always talk to a qualified health professional about medical or mental health concerns.</p>
-
-        <h2>3. AI features</h2>
-        <p>Serevo uses AI for Start, guided sessions, insights and the weekly review. The AI is not a person, can make mistakes, and is not for medical, legal or emergency advice. If you are in danger or thinking about harming yourself, contact your local emergency number or a helpline (findahelpline.com lists them by country). Serevo may show help information when it detects crisis wording.</p>
-
-        <h2>4. Your content</h2>
-        <p>You own what you write. You allow us to store and process it to run Serevo, as described in the Privacy Policy.</p>
-
-        <h2>5. Acceptable use</h2>
-        <p>Do not misuse Serevo: no unlawful use, no attempts to break or overload it, to access other people's accounts, or to extract or copy the app's AI prompts or content at scale.</p>
-
-        <h2>6. Subscriptions</h2>
-        <p>Serevo is free to use. Plus is a paid subscription with monthly and annual plans. The annual plan may include a 7-day free trial for new subscribers. If you do not cancel in Google Play before the trial ends, you will be charged the annual price. Subscriptions are billed through Google Play, renew automatically until you cancel in Google Play, and refunds are handled by Google Play under its policies. Deleting your Serevo account does not cancel your subscription.</p>
-
-        <h2>7. Our property</h2>
-        <p>The Serevo app, its design and software belong to us and are protected by intellectual property laws. You may use the app for personal use under these terms.</p>
-
-        <h2>8. No warranty</h2>
-        <p>Serevo is provided "as is" and "as available". We do not promise it will always work without interruption or errors.</p>
-
-        <h2>9. Limit of liability</h2>
-        <p>To the extent the law allows, we are not liable for indirect or consequential losses from using Serevo. Nothing in these terms limits rights you have under consumer protection law that cannot be limited.</p>
-
-        <h2>10. Ending your account</h2>
-        <p>You can delete your account at any time in the app. We may suspend or close an account that breaks these terms or puts others at risk, and we will tell you why where we can.</p>
-
-        <h2>11. Changes</h2>
-        <p>We may update these terms. If a change matters, we will tell you in the app before it applies.</p>
-
-        <h2>12. Contact</h2>
-        <p>Serevo is operated by <strong>Xondamir Risboyev</strong>. Questions: <a href="mailto:support@serevo.org">support@serevo.org</a>.</p>
+    <div class="out">
+      <svg class="tangle" viewBox="0 0 320 92" aria-hidden="true">
+        <defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="300" y2="0"><stop offset="0" style="stop-color:var(--rose)"/><stop offset=".5" style="stop-color:var(--peri)"/><stop offset="1" style="stop-color:var(--mint)"/></linearGradient></defs>
+        <path id="knot" d="M18 46H286"/>
+        <circle class="ping" cx="296" cy="46" r="6"/>
+        <circle class="dot" cx="296" cy="46" r="6"/>
+      </svg>
+      <div id="out" aria-live="polite">
+        <small>An example tiny step</small><strong id="s">Open just one of them. Read the first line.</strong><p id="i">If I want to switch, then I write the other thing down and come back.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="legal-full" id="delete-account">
-      <p class="label">Account</p>
-      <h2 class="big-title" style="margin-bottom: 0.5rem">Delete Your Account</h2>
-      <p class="legal-date">Effective: November 13, 2026 · Last updated: November 19, 2026</p>
-      <div class="legal-body">
-        <p>You can delete your Serevo account and the data linked to it at any time.</p>
+<section class="wrap sec" id="how">
+  <h2>Simple by design</h2>
+  <p class="lead">No pressure to perform. Just a quiet rhythm you can return to any time.</p>
+  <ol class="rhythm">
+    <li><h3>Open, any time</h3>Morning, lunch break, before bed — whenever you have a few minutes.</li>
+    <li><h3>Choose a practice</h3>Breathe, write, check in, or set an intention. Use one or all four.</li>
+    <li><h3>See patterns</h3>Your mood timeline and journal history quietly reveal what’s working.</li>
+    <li><h3>Make it a ritual</h3>Consistency beats intensity. Serevo grows with you.</li>
+  </ol>
+</section>
 
-        <h2>In the app (fastest)</h2>
-        <p>Open Serevo, go to Settings, then Data and Privacy, and choose Delete account. You can export your data there first. Deletion happens straight away.</p>
+<section class="wrap">
+  <div class="promise">
+    <div><b>4 min</b>Designed for short daily sessions</div>
+    <div><b>Yours</b>Export or delete your data any time</div>
+    <div><b>0 ads</b>No ads. We never sell your data.</div>
+  </div>
+</section>
 
-        <h2>By email</h2>
-        <p>
-          If you cannot open the app, email
-          <a href="mailto:support@serevo.org?subject=Account%20Deletion%20Request">support@serevo.org</a>
-          from the email address on your account with the subject "Account
-          Deletion Request". We will complete the request within 30 days.
-        </p>
-
-        <h2>What is deleted</h2>
-        <p>Your account and the data linked to it: profile, moods and notes, journal entries, intentions, activity and progress data, and subscription status in our database. The app's data on your phone is also removed.</p>
-
-        <h2>What is not deleted straight away</h2>
-        <ul>
-          <li>Your Plus subscription is not cancelled. Cancel it in Google Play.</li>
-          <li>RevenueCat, our subscription provider, keeps its own customer record.</li>
-          <li>Backups at our hosting provider, and Anthropic's short retention period (about 30 days), may keep copies for a limited time.</li>
-          <li>Anything we must keep by law.</li>
-        </ul>
-
-        <h2>Questions</h2>
-        <p>Contact <a href="mailto:support@serevo.org">support@serevo.org</a>. More detail is in our <a href="#privacy">Privacy Policy</a>.</p>
-      </div>
+<section class="wrap sec" id="pricing">
+  <h2>Free to use. Plus when you want more.</h2>
+  <div class="toggle" data-i="0" role="group" aria-label="Billing period">
+    <button type="button" aria-pressed="true" data-p="$49.99" data-u="a year" data-n="$4.17 a month, 40% less than monthly. New subscribers may get 7 days free.">Yearly<small>save 40%</small></button>
+    <button type="button" aria-pressed="false" data-p="$6.99" data-u="a month" data-n="Billed monthly. Cancel any time in Google Play.">Monthly</button>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="amt">$0</div>
+      <ul><li>Breathing</li><li>Journaling</li><li>Mood tracking</li><li>Daily intentions</li></ul>
     </div>
+    <div class="plan plus">
+      <h3>Plus</h3>
+      <div class="amt" aria-live="polite"><span id="pp">$49.99</span> <small id="pu">a year</small></div>
+      <p id="pn">$4.17 a month, 40% less than monthly. New subscribers may get 7 days free.</p>
+      <ul><li>Everything in Free</li><li>Start: one tiny next step</li><li>Guided journal sessions</li><li>Pattern insights</li><li>Weekly review</li></ul>
+    </div>
+  </div>
+  <p class="fine">USD prices, which may differ by country. Plans renew until cancelled in Google Play.</p>
+  <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.serevo.mobile" target="_blank" rel="noopener">Get it on Google Play</a>
+</section>
 
-    <section id="contact">
-      <div class="contact-left reveal">
-        <p class="label">Say hello</p>
-        <h2 class="big-title">Questions?<br /><em>Reach out.</em></h2>
-        <p class="sub">
-          Questions, feedback, partnership ideas, or just want to tell us what
-          you need in a wellness app — we'd love to hear from you.
-        </p>
-      </div>
-      <div class="contact-card reveal reveal-delay-2">
-        <span class="contact-glyph">✉</span>
-        <p>
-          Drop us a message any time. We aim to reply within 48 hours, usually
-          much sooner.
-        </p>
-        <a href="mailto:support@serevo.org" class="contact-link">
-          support@serevo.org
-          <svg viewBox="0 0 24 24">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </a>
-      </div>
-    </section>
+<section class="wrap sec faq" id="faq">
+  <h2>Before you download</h2>
+  <div>
+    <details><summary>Is Serevo therapy?</summary><p>No. It’s a wellness and coaching tool, not therapy, medical advice or an emergency service.</p></details>
+    <details><summary>Do I have to use AI?</summary><p>No. Serevo asks before first use, and you can turn AI features off in Settings, then Data &amp; Privacy.</p></details>
+    <details><summary>What happens to what I write?</summary><p>It’s saved to your account. We don’t sell it or show ads, and you can export or delete it. AI features send the text they need to Anthropic. See the <a href="#privacy">Privacy Policy</a>.</p></details>
+    <details><summary>Who is it for?</summary><p>Adults aged 18 and over.</p></details>
+  </div>
+</section>
 
-    <footer>
-      <a href="#" class="footer-logo">Serevo</a>
-      <ul class="footer-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#terms">Terms</a></li>
-        <li><a href="#delete-account">Delete Account</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <p class="footer-copy">© 2026 Serevo. All rights reserved.</p>
-    </footer>
+<section class="finale" id="begin">
+  <h2>Ready when you are.</h2>
+  <p class="lead">A few quiet minutes, whenever you have them.</p>
+  <div class="actions">
+    <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.serevo.mobile" target="_blank" rel="noopener">Get it on Google Play</a>
+    <button class="btn btn-soft" type="button" data-breathe><i aria-hidden="true"></i>Breathe with me</button>
+  </div>
+  <div class="qr">
+    <!--QR-->
+    <span>On a computer? Point your phone’s camera here to open Serevo on Google Play.</span>
+  </div>
+  <div class="sunrise" id="sunrise" aria-hidden="true"></div>
+</section>
 
-    <script>
-      /* Cursor */
-      const cur = document.getElementById("cursor"),
-        ring = document.getElementById("cring");
-      let mx = 0,
-        my = 0,
-        rx = 0,
-        ry = 0;
-      document.addEventListener("mousemove", (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        cur.style.left = mx + "px";
-        cur.style.top = my + "px";
-      });
-      (function loop() {
-        rx += (mx - rx) * 0.12;
-        ry += (my - ry) * 0.12;
-        ring.style.left = rx + "px";
-        ring.style.top = ry + "px";
-        requestAnimationFrame(loop);
-      })();
-      document
-        .querySelectorAll("a,.btn-primary,.btn-ghost,.theme-btn")
-        .forEach((el) => {
-          el.addEventListener("mouseenter", () => {
-            cur.style.width = "14px";
-            cur.style.height = "14px";
-            ring.style.width = "52px";
-            ring.style.height = "52px";
-            ring.style.borderColor = "rgba(var(--accent-rgb),.6)";
-          });
-          el.addEventListener("mouseleave", () => {
-            cur.style.width = "8px";
-            cur.style.height = "8px";
-            ring.style.width = "36px";
-            ring.style.height = "36px";
-            ring.style.borderColor = "rgba(var(--accent-rgb),.4)";
-          });
-        });
+<section class="wrap sec" id="contact">
+  <h2>Questions? Reach out.</h2>
+  <p class="lead">Feedback, partnership ideas, or what you need in a wellness app — we’d love to hear from you. We aim to reply within 48 hours.</p>
+  <a class="mail" href="mailto:support@serevo.org">support@serevo.org</a>
+</section>
 
-      /* Scroll nav */
-      window.addEventListener("scroll", () =>
-        document
-          .getElementById("nav")
-          .classList.toggle("scrolled", scrollY > 60),
-      );
+<!-- ▼▼▼ PASTE YOUR 3 LEGAL BLOCKS HERE, BEFORE PUBLISHING ▼▼▼
+From your OLD file, copy everything from
+<div class="legal-full" id="privacy">
+down to just BEFORE
+<section id="contact">
+and paste it below this comment. It is styled automatically.
+The footer links (Privacy, Terms, Delete Account) only work once these are in.
+▲▲▲ -->
 
-      /* Reveal */
-      const obs = new IntersectionObserver(
-        (e) =>
-          e.forEach((x) => {
-            if (x.isIntersecting) x.target.classList.add("in");
-          }),
-        { threshold: 0.12 },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 
-      /* Theme toggle */
-      const root = document.documentElement;
-      const btn = document.getElementById("themeBtn");
-      const label = document.getElementById("themeLabel");
-      let dark = true;
-      btn.addEventListener("click", () => {
-        dark = !dark;
-        root.setAttribute("data-mode", dark ? "dark" : "light");
-        label.textContent = dark ? "Dark" : "Light";
-      });
-    </script>
-  </body>
+</main>
+
+<footer>
+  <div class="wordmark" id="wordmark" aria-hidden="true"></div>
+  <div class="foot wrap">
+    <span>© <span id="year">2026</span> Serevo. All rights reserved.</span>
+    <nav aria-label="Footer"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#delete-account">Delete Account</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<dialog class="session" id="session" aria-labelledby="s-title">
+  <div class="s-top">
+    <p id="s-title">Breathe with me</p>
+    <button class="icon-btn" type="button" id="s-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="s-stage">
+    <div class="s-orb" id="s-orb">
+      <div class="s-core"></div>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99"/><circle class="prog" id="s-prog" cx="100" cy="100" r="99"/></svg>
+      <div class="s-cue"><b id="s-phase" aria-live="polite">Settle in</b><span id="s-count" aria-hidden="true">3</span></div>
+    </div>
+  </div>
+  <div class="s-bar">
+    <div class="s-seg" role="group" aria-label="Breathing pattern">
+      <button type="button" aria-pressed="true" data-pattern="box">Box 4-4-4-4</button>
+      <button type="button" aria-pressed="false" data-pattern="relax">4-7-8</button>
+    </div>
+    <button class="s-sound" type="button" id="s-sound" aria-pressed="false">Sound off</button>
+  </div>
+  <p class="s-foot"><span id="s-round">Round 1 of 4</span>. Breathe gently, and stop if you feel dizzy.</p>
+  <div class="s-done" id="s-done" hidden>
+    <h3>That was one quiet minute.</h3>
+    <p class="lead">Notice how you feel. Serevo keeps breathing, journaling and mood check-ins in one place.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.serevo.mobile" target="_blank" rel="noopener">Get it on Google Play</a>
+      <button class="btn btn-soft" type="button" id="s-again">Go again</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+"use strict";
+
+const root = document.documentElement;
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = t => t * t * (3 - 2 * t);
+const TAU = Math.PI * 2;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const wide = matchMedia("(min-width: 861px)");
+const canvas = $("#motes");
+const sky = $(".sky");
+const setText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
+let dirty = true;   // set when something needs repainting
+
+/* ================= Phone copies for small screens ================= */
+const steps = $$(".step");
+const stagePhone = $("#phone");
+const stageScreens = $$(".screen", stagePhone);
+const minis = steps.map((step, i) => {
+  const phone = document.createElement("div");
+  phone.className = "phone mini";
+  phone.setAttribute("aria-hidden", "true");
+  const screens = document.createElement("div");
+  screens.className = "screens";
+  const screen = stageScreens[i].cloneNode(true);
+  screen.classList.remove("on");
+  screens.append(screen);
+  phone.append(screens);
+  step.append(phone);
+  return phone;
+});
+
+/* ================= Motes: one light, many shapes ================= */
+const S = { ORB: 0, RING: 1, WRITE: 2, NOTICE: 3, SUN: 4, HORIZON: 5, SCATTER: 6, STARS: 7, SPIRAL: 8, WORD: 9 };
+/* colour share per shape (cumulative: mint, periwinkle, dawn; the rest is rose), brightness, size */
+const LOOK = [
+  [[.62, .97, 1], .95, 1],     // orb
+  [[.72, 1, 1], .9, 1],        // ring
+  [[.18, 1, 1], .85, .85],     // writing
+  [[.18, .62, .62], .95, 1],   // week of moods
+  [[0, 0, .76], .9, 1],        // sunrise
+  [[.55, 1, 1], .8, 1],        // horizon
+  [[.12, .5, .7], .72, .95],   // loud mind
+  [[.25, .85, 1], .5, .85],    // stars
+  [[.55, .9, 1], .7, .95],     // one step
+  [[.75, 1, 1], .72, .8]       // wordmark
+];
+
+const VERT = `
+precision highp float;
+attribute vec4 aA, aB, aR;
+uniform vec2 uView;
+uniform float uDpr, uTime, uMix, uBreath, uGain, uKA, uKB;
+uniform vec4 uBoxA, uBoxB;
+uniform vec3 uCumA, uCumB, uLookA, uLookB, uMouse, uRipple;
+uniform vec3 uC0, uC1, uC2, uC3;
+varying vec3 vCol;
+varying float vA;
+const float TAU = 6.2831853;
+
+vec2 shape(float k, vec4 d, vec4 r, out float a, out float s) {
+  float t = uTime;
+  a = 1.0; s = 1.0;
+  if (k < .5) {                       /* breathing orb */
+    vec3 p = d.xyz;
+    float c = cos(t * .12), n = sin(t * .12);
+    p.xz = mat2(c, -n, n, c) * p.xz;
+    p.yz = mat2(.913, -.408, .408, .913) * p.yz;
+    float w = sin(p.x * 4. + t * .9) * sin(p.y * 5. - t * .7) * sin(p.z * 3. + t * .5);
+    float depth = clamp(p.z * .5 + .5, 0., 1.);
+    a = mix(.14, 1., depth) * (d.w > .5 ? .55 : 1.);
+    s = mix(.65, 1.35, depth);
+    return p.xy * (.64 + .32 * uBreath) * (1. + .1 * w);
+  }
+  if (k < 1.5) {                      /* ring around the phone */
+    float g = d.x + t * (.035 + .05 * r.y);
+    float R = .9 + .1 * uBreath + d.y + .022 * sin(g * 3. + t * .8);
+    a = d.w;
+    return vec2(cos(g), sin(g)) * R;
+  }
+  if (k < 2.5) {                      /* handwriting being written */
+    float pen = mod(t * .34, 3.6);
+    float lag = pen - d.z;
+    float tip = exp(-lag * lag * 500.);
+    a = mix(.3, 1., smoothstep(-.02, .05, lag)) + tip;
+    s = 1. + tip * 1.8;
+    return d.xy;
+  }
+  if (k < 3.5) {                      /* a week of moods, joined up */
+    float lag = mod(t * .9, 9.) - d.z;
+    float pulse = exp(-lag * lag * 3.);
+    a = d.w * (.75 + .25 * sin(t * 1.3 + d.z * 1.9)) + pulse * .45;
+    s = 1. + pulse * .5;
+    return d.xy + .004 * vec2(sin(t + r.x * TAU), cos(t * .8 + r.y * TAU));
+  }
+  if (k < 4.5) {                      /* sunrise: disc, rays, horizon, water */
+    if (d.z < .5) { a = d.w; return d.xy * (1. + .014 * sin(t * .9)); }
+    if (d.z < 1.5) {
+      float p = .5 + .5 * sin(t * 1.2 - length(d.xy) * 11. + d.w * 1.7);
+      a = .22 + .6 * p;
+      return d.xy * (1. + .03 * sin(t * .7 + d.w));
+    }
+    if (d.z < 2.5) { a = d.w; return d.xy; }
+    a = (.2 + .5 * (.5 + .5 * sin(t * 2.2 + d.y * 90. + d.w))) * (1. - d.y * 2.);
+    return d.xy + vec2(.02 * sin(t * 1.5 + d.y * 55.), 0.);
+  }
+  if (k < 5.5) {                      /* calm horizon */
+    float x = fract(d.x + t * .008 * (1. + d.z * .5)) * 2. - 1.;
+    float y = d.y + .085 * sin(x * 2.7 + t * .3 + d.z * 2.2) + .028 * sin(x * 6.5 - t * .22 + d.z);
+    a = (1. - pow(abs(x), 6.)) * (1. - d.z * .22);
+    return vec2(x, y);
+  }
+  if (k < 6.5) {                      /* loud, restless */
+    a = .4 + .6 * abs(sin(t * (.7 + r.y) + r.z * TAU));
+    return d.xy + .05 * vec2(sin(t * (1.1 + r.y * 2.) + r.z * TAU), cos(t * (1.3 + r.x * 1.7) + r.w * TAU));
+  }
+  if (k < 7.5) {                      /* night sky */
+    float w = .5 + .5 * sin(t * (.3 + r.y * .9) + r.z * TAU);
+    a = .2 + .8 * w * w * w * w;
+    return d.xy + vec2(0., .01 * sin(t * .12 + r.w * TAU));
+  }
+  if (k < 8.5) {                      /* everything turning toward one point */
+    float g = d.x + t * .09 * (1.25 - d.y);
+    a = mix(1., .3, clamp(d.y, 0., 1.));
+    return vec2(cos(g), sin(g)) * d.y;
+  }
+  a = .75 + .25 * sin(t * 1.3 + r.x * TAU);   /* wordmark */
+  return d.xy + .005 * vec2(sin(t * .9 + r.w * TAU), cos(t * .8 + r.z * TAU));
+}
+
+vec3 pick(vec3 cum, float v) { return v < cum.x ? uC0 : v < cum.y ? uC1 : v < cum.z ? uC2 : uC3; }
+
+void main() {
+  float aa, sa, ab, sb;
+  vec2 pa = uBoxA.xy + shape(uKA, aA, aR, aa, sa) * uBoxA.zw;
+  vec2 pb = uBoxB.xy + shape(uKB, aB, aR, ab, sb) * uBoxB.zw;
+  float m = smoothstep(0., 1., clamp((uMix - aR.x * .42) / .58, 0., 1.));
+  vec2 p = mix(pa, pb, m);
+  p += vec2(cos(aR.w * TAU + uTime * .4), sin(aR.z * TAU + uTime * .35)) * sin(m * 3.14159) * (16. + 85. * aR.y);
+
+  vec2 dm = p - uMouse.xy;
+  float q = length(dm) + .001;
+  p += dm / q * max(0., 110. - q) * .42 * uMouse.z;
+
+  if (uRipple.z < 1.6) {
+    vec2 dr = p - uRipple.xy;
+    float qr = length(dr) + .001;
+    float wave = qr - uRipple.z * 480.;
+    p += dr / qr * exp(-wave * wave / 1800.) * (1. - uRipple.z / 1.6) * 28.;
+  }
+
+  float size = 1.7 + 2.7 * aR.y * aR.y;
+  float alpha = mix(aa * uLookA.x, ab * uLookB.x, m);
+  if (aR.w > .985) { size *= 4.5; alpha *= .28; }       /* a few soft fireflies */
+  vCol = mix(pick(uCumA, aR.z), pick(uCumB, aR.z), m);
+  vA = alpha * uGain;
+  gl_PointSize = size * mix(sa * uLookA.y, sb * uLookB.y, m) * uDpr * 1.35;
+  gl_Position = vec4(p.x / uView.x * 2. - 1., 1. - p.y / uView.y * 2., 0., 1.);
+}`;
+
+const FRAG = `
+precision mediump float;
+varying vec3 vCol;
+varying float vA;
+void main() {
+  float f = smoothstep(1., .0, length(gl_PointCoord - .5) * 2.);
+  float a = clamp(f * sqrt(f) * vA, 0., 1.);
+  gl_FragColor = vec4(vCol * a, a);
+}`;
+
+function rng(seed) {
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function shapes(count) {
+  const r = rng(11);
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(TAU * r());
+  const make = fn => { const a = new Float32Array(count * 4); for (let i = 0; i < count; i++) a.set(fn(i / count), i * 4); return a; };
+  const unit = () => { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u); return [s * Math.cos(a), u, s * Math.sin(a)]; };
+
+  const orb = make(f => {
+    if (f < .11) { const p = unit(), k = 1.1 + r() * r() * .6; return [p[0] * k, p[1] * k, p[2] * k, 1]; }
+    let p, n;
+    do { p = unit(); n = Math.sin(p[0] * 5.1 + p[1] * 2.3) * Math.sin(p[1] * 6.2 - p[2] * 3.1) + .6 * Math.sin(p[2] * 4.3 + p[0] * 1.7); } while (n + r() * 1.5 < .55);
+    const k = 1 + (r() - .5) * .07;
+    return [p[0] * k, p[1] * k, p[2] * k, 0];
+  });
+
+  const ring = make(() => {
+    const loose = r() < .14;
+    return [r() * TAU, gauss() * (loose ? .12 : .024), 0, loose ? .3 + .3 * r() : .6 + .4 * r()];
+  });
+
+  const loops = [.84, 1.03, 1.22];
+  const words = loops.map(() => { const list = []; let a = 0; while (a < .98) { const len = .035 + r() * .075; list.push([a, Math.min(1, a + len)]); a += len + .016 + r() * .014; } return list; });
+  const write = make(() => {
+    const L = Math.floor(r() * 3), w = words[L][Math.floor(r() * words[L].length)];
+    const u = r(), at = w[0] + (w[1] - w[0]) * u, phase = u * (w[1] - w[0]) * 105 * TAU;
+    const g = -Math.PI / 2 + at * TAU + Math.cos(phase) * .011 / loops[L];
+    const R = loops[L] + Math.sin(phase) * .03 * (.6 + .4 * Math.sin(at * 41 + L)) + gauss() * .003;
+    return [Math.cos(g) * R, Math.sin(g) * R, L + at, 0];
+  });
+
+  const mood = [.40, .55, .35, .65, .60, .85, .75];
+  const nodes = mood.map((m, i) => { const g = Math.PI * (1.17 - i * 1.34 / 6), R = .93 + (m - .6) * .45; return [Math.cos(g) * R, -Math.sin(g) * R, m]; });
+  const notice = make(f => {
+    if (f < .7) {
+      const k = Math.floor(r() * 7), n = nodes[k], core = r() < .42, s = (.012 + n[2] * .06) * (core ? .34 : 1);
+      return [n[0] + gauss() * s * .7, n[1] + gauss() * s * .7, k, core ? 1 : .45];
+    }
+    const k = Math.floor(r() * 6), u = r(), A = nodes[k], B = nodes[k + 1];
+    return [A[0] + (B[0] - A[0]) * u + gauss() * .0035, A[1] + (B[1] - A[1]) * u + gauss() * .0035, k + u, .55];
+  });
+
+  const sun = make(f => {
+    if (f < .4) {
+      const g = Math.PI + r() * Math.PI, edge = r() < .4, R = edge ? .52 + gauss() * .006 : Math.sqrt(r()) * .52;
+      return [Math.cos(g) * R, Math.sin(g) * R, 0, edge ? 1 : .42];
+    }
+    if (f < .68) {
+      const k = Math.floor(r() * 17), g = Math.PI + (k + .5) / 17 * Math.PI, R = .62 + r() * (k % 2 ? .24 : .44);
+      return [Math.cos(g) * R + gauss() * .003, Math.sin(g) * R + gauss() * .003, 1, k];
+    }
+    if (f < .84) { const x = (r() * 2 - 1) * 1.45; return [x, gauss() * .004, 2, 1 - Math.abs(x) / 1.55]; }
+    const y = .035 + r() * r() * .36, half = Math.max(.07, .55 * (1 - y * 2));
+    return [(r() * 2 - 1) * half, y, 3, r() * TAU];
+  });
+
+  const horizon = make(() => { const layer = Math.floor(r() * 3); return [r(), gauss() * .007 + layer * .045, layer, 0]; });
+  const scatter = make(() => [(r() * 2 - 1) * 1.04, (r() * 2 - 1) * 1.04, 0, 0]);
+  const stars = make(() => [(r() * 2 - 1) * 1.04, (r() * 2 - 1) * 1.04, 0, 0]);
+  const spiral = make(() => {
+    const arm = Math.floor(r() * 3), R = Math.pow(r(), .62);
+    return [arm * TAU / 3 + R * 4.6 + gauss() * .32 * (1 - R * .5), R * (1 + gauss() * .05), 0, 0];
+  });
+
+  return [orb, ring, write, notice, sun, horizon, scatter, stars, spiral, stars.slice()];
+}
+
+/* Sample the word "Serevo" into points */
+function wordPoints(count) {
+  const W = 900, H = 320, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.font = 'italic 400 250px Playfair, "Playfair Display", Georgia, serif';
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("Serevo", W / 2, H / 2);
+  const data = g.getImageData(0, 0, W, H).data, pts = [];
+  let x0 = W, x1 = 0, y0 = H, y1 = 0;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (data[(y * W + x) * 4 + 3] > 140) {
+    pts.push(x, y); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  if (!pts.length) return null;
+  const r = rng(5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, half = (x1 - x0) / 2, a = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const k = Math.floor(r() * pts.length / 2) * 2;
+    a.set([(pts[k] + r() * 2 - 1 - cx) / half, (pts[k + 1] + r() * 2 - 1 - cy) / half, 0, 0], i * 4);
+  }
+  return a;
+}
+
+function createMotes() {
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, premultipliedAlpha: true });
+  if (!gl) return null;
+  const COUNT = wide.matches ? 9500 : 4600;
+  const data = shapes(COUNT);
+  const r = rng(29), random = new Float32Array(COUNT * 4).map(() => r());
+  let prog, U, A, buffers, randomBuffer, lost = false, dpr = 1;
+
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const upload = array => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, array, gl.STATIC_DRAW); return b; };
+
+  function build() {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    U = {};
+    ["uView","uDpr","uTime","uMix","uBreath","uGain","uKA","uKB","uBoxA","uBoxB","uCumA","uCumB","uLookA","uLookB","uMouse","uRipple","uC0","uC1","uC2","uC3"]
+      .forEach(n => U[n] = gl.getUniformLocation(prog, n));
+    A = ["aA", "aB", "aR"].map(n => { const l = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(l); return l; });
+    buffers = data.map(upload);
+    randomBuffer = upload(random);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    theme();
+    resize();
+  }
+
+  function theme() {
+    const light = root.dataset.mode === "light";
+    const pal = light
+      ? [[.13, .46, .34], [.24, .39, .80], [.86, .47, .16], [.79, .30, .48]]
+      : [[.43, .91, .72], [.55, .69, 1], [1, .75, .50], [1, .58, .69]];
+    pal.forEach((c, i) => gl.uniform3fv(U["uC" + i], c));
+    gl.uniform1f(U.uGain, light ? .62 : .92);
+    gl.blendFunc(gl.ONE, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, wide.matches ? 2 : 1.6);
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(U.uView, w, h);
+    gl.uniform1f(U.uDpr, dpr);
+  }
+
+  function draw(f) {
+    if (lost) return;
+    const bind = (buffer, loc) => { gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0); };
+    bind(buffers[f.a], A[0]); bind(buffers[f.b], A[1]); bind(randomBuffer, A[2]);
+    const la = LOOK[f.a], lb = LOOK[f.b];
+    gl.uniform1f(U.uKA, f.a); gl.uniform1f(U.uKB, f.b);
+    gl.uniform3fv(U.uCumA, la[0]); gl.uniform3fv(U.uCumB, lb[0]);
+    gl.uniform3f(U.uLookA, la[1] * f.fadeA, la[2], 0); gl.uniform3f(U.uLookB, lb[1] * f.fadeB, lb[2], 0);
+    gl.uniform4fv(U.uBoxA, f.boxA); gl.uniform4fv(U.uBoxB, f.boxB);
+    gl.uniform1f(U.uMix, f.mix); gl.uniform1f(U.uTime, f.time); gl.uniform1f(U.uBreath, f.breath);
+    gl.uniform3fv(U.uMouse, f.mouse); gl.uniform3fv(U.uRipple, f.ripple);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, COUNT);
+  }
+
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; build(); dirty = true; });
+  build();
+
+  const word = () => {
+    const points = wordPoints(COUNT);
+    if (!points || lost) return;
+    data[S.WORD] = points;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffers[S.WORD]); gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+    dirty = true;
+  };
+  word();
+  if (document.fonts) document.fonts.load('italic 400 100px Playfair').then(word, () => {});
+
+  return { draw, resize, theme };
+}
+
+let motes = null;
+try { motes = createMotes(); } catch (e) { console.warn("Motes unavailable:", e); }
+if (!motes) root.classList.add("no-gl");
+
+/* ================= Scenes: where the light goes as you scroll ================= */
+const hero = $("#top"), orbEl = $("#orb"), saySec = $("#say-sec"), startEl = $("#start"),
+      how = $("#how"), faq = $("#faq"), finale = $("#begin"), sunrise = $("#sunrise"),
+      contact = $("#contact"), wordmark = $("#wordmark");
+const rect = el => el.getBoundingClientRect();
+const centre = r => [r.left + r.width / 2, r.top + r.height / 2];
+const view = () => [innerWidth / 2, innerHeight / 2, innerWidth / 2, innerHeight / 2];
+const phoneFor = i => wide.matches ? stagePhone : minis[i];
+const trigger = i => () => wide.matches ? steps[i] : minis[i];
+const around = (i, desk, mob) => () => {
+  const r = rect(phoneFor(i)), [x, y] = centre(r);
+  return [x, y, ...(wide.matches ? desk(r) : mob(r))];
+};
+const nightSky = () => view();
+
+/* sky = [aurora, dusk, dawn] */
+const scenes = [
+  { k: S.ORB, el: () => hero, at: .5, sky: [1, 0, 0], box: () => { const r = rect(orbEl), s = Math.min(r.width, r.height) * .48; return [...centre(r), s, s]; } },
+  { k: S.SCATTER, el: () => saySec, at: .18, sky: [.25, 1, 0], box: view },
+  { k: S.HORIZON, el: () => saySec, at: .8, sky: [.75, .2, 0], box: () => [innerWidth / 2, innerHeight * .8, innerWidth * .56, innerHeight * .5] },
+  { k: S.RING, el: trigger(0), at: .5, sky: [.85, 0, 0], box: around(0, r => [r.height * .57, r.height * .57], r => [Math.min(innerWidth * .46, r.width * .5 + 62), r.height * .55]) },
+  { k: S.WRITE, el: trigger(1), at: .5, sky: [.5, .35, 0], box: around(1, r => [r.height * .43, r.height * .5], r => [Math.min(innerWidth * .44, r.width * .5 + 56), r.height * .48]) },
+  { k: S.NOTICE, el: trigger(2), at: .5, sky: [.6, .4, 0], box: around(2, r => [r.height * .54, r.height * .52], r => [innerWidth * .45, r.height * .53]) },
+  { k: S.SUN, el: trigger(3), at: .5, sky: [.2, 0, .9], box: () => { const r = rect(phoneFor(3)), [x, y] = centre(r), s = wide.matches ? r.height * .55 : innerWidth * .5; return [x, y + r.height * (wide.matches ? .08 : -.06), s, s]; } },
+  { k: S.SPIRAL, el: () => startEl, at: .5, sky: [.75, .25, 0], box: () => { const r = rect(startEl); return [...centre(r), Math.max(r.width * .58, 260), Math.min(r.height * .72, innerHeight * .6)]; } },
+  { k: S.STARS, el: () => how, at: .5, sky: [.45, 0, 0], box: nightSky },
+  { k: S.STARS, el: () => faq, at: .5, sky: [.35, .2, 0], box: nightSky },
+  { k: S.SUN, el: () => finale, at: .5, sky: [.1, 0, 1], box: () => { const r = rect(sunrise), s = Math.min(innerWidth * .48, 540, r.height * 1.2); return [r.left + r.width / 2, r.top + r.height * .8, s, s]; } },
+  { k: S.STARS, el: () => contact, at: .5, sky: [.35, 0, .12], fade: .7, box: nightSky },
+  { k: S.WORD, el: () => wordmark, at: .5, sky: [.8, 0, 0], box: () => { const r = rect(wordmark), s = r.width * .46; return [...centre(r), s, s]; } }
+];
+const opening = { k: S.SCATTER, sky: [1, 0, 0], fade: .5, box: view };
+
+const layers = [$(".aurora"), $(".dusk"), $(".dawn")];
+const layerNow = [-1, -1, -1];
+let pair = -1, mixNow = 0, pointer = [-999, -999, 0], pointerGoal = 0, ripple = null, prevFrame = performance.now();
+const t0 = performance.now();
+let intro = !still.matches && scrollY < innerHeight * .25 && !location.hash;
+
+function paintSky(a, b, m) {
+  layers.forEach((el, i) => {
+    const v = +(a.sky[i] + (b.sky[i] - a.sky[i]) * m).toFixed(3);
+    if (v !== layerNow[i]) { layerNow[i] = v; el.style.opacity = v; }
+  });
+}
+
+function renderScroll(now, time, breath, k) {
+  const vh = innerHeight, max = root.scrollHeight - vh;
+  const focus = vh * .5 + vh * .5 * clamp((scrollY - (max - vh * .6)) / (vh * .6));  // lets the last scene arrive
+  const ys = scenes.map(sc => { const r = rect(sc.el()); return r.top + r.height * sc.at; });
+  let i = 0;
+  ys.forEach((y, n) => { if (y <= focus) i = n; });
+  const j = Math.min(i + 1, scenes.length - 1);
+  let m = i === j ? 0 : clamp(((focus - ys[i]) / Math.max(1, ys[j] - ys[i]) - .14) / .72);
+  if (still.matches) m = m < .5 ? 0 : 1;
+  if (i !== pair) { mixNow = pair < 0 ? m : i > pair ? 0 : 1; pair = i; }
+  mixNow += (m - mixNow) * (still.matches ? 1 : k);
+
+  let a = scenes[i], b = scenes[j], mix = mixNow;
+  if (intro) {                       // on arrival, scattered thoughts gather into the orb
+    const p = (now - t0) / 2800;
+    if (p < 1 && i === 0 && m < .02) { a = opening; b = scenes[0]; mix = clamp(p); }
+    else intro = false;
+  }
+  paintSky(a, b, mix);
+  motes && motes.draw({ a: a.k, b: b.k, boxA: a.box(), boxB: b.box(), fadeA: a.fade || 1, fadeB: b.fade || 1, mix, time, breath, mouse: pointer, ripple: ripple || [0, 0, 9] });
+}
+
+/* ================= Page behaviour ================= */
+const NAMES = ["Breathe in", "Hold", "Breathe out", "Hold"];
+const heroPhase = $("#phase"), heroCount = $("#count");
+const phaseEls = $$(".js-phase"), breatheScreens = $$(".s-breathe");
+
+/* The sentence lights up word by word */
+const say = $("#say");
+say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(" ");
+const words = $$("span", say);
+function paintSay() {
+  const r = rect(saySec), vh = innerHeight;
+  const p = clamp((vh * .35 - r.top) / Math.max(1, r.height - vh * .75));
+  words.forEach((w, i) => w.classList.toggle("on", i < p * words.length * 1.04));
+}
+
+/* Rhythm line */
+const rhythm = $(".rhythm"), beats = $$("li", rhythm);
+function paintRhythm() {
+  const r = rect(rhythm), vh = innerHeight;
+  const p = still.matches ? 1 : clamp((vh * .86 - r.top) / (wide.matches ? vh * .45 : r.height));
+  rhythm.style.setProperty("--p", p.toFixed(3));
+  beats.forEach((li, i) => li.classList.toggle("lit", p > i / beats.length + .02));
+}
+
+/* Practices: light up the step in the middle of the screen */
+let writeStart = performance.now();
+const stepWatch = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = steps.indexOf(e.target);
+  steps.forEach((s, n) => s.classList.toggle("on", n === i));
+  stageScreens.forEach((s, n) => s.classList.toggle("on", n === i));
+  if (i === 1) writeStart = performance.now();
+}), { rootMargin: "-50% 0px -50% 0px" });
+steps.forEach(s => stepWatch.observe(s));
+
+const miniWatch = new IntersectionObserver(entries => entries.forEach(e => {
+  const screen = $(".screen", e.target);
+  if (e.isIntersecting && !screen.classList.contains("on")) {
+    screen.classList.add("on");
+    if (screen.classList.contains("s-write")) writeStart = performance.now();
+  } else if (!e.isIntersecting) screen.classList.remove("on");
+}), { threshold: .25 });
+minis.forEach(m => miniWatch.observe(m));
+
+/* The journal writes itself */
+const typedEls = $$(".typed");
+const sentence = typedEls[0].textContent;
+let typedCount = -1;
+function paintTyping(now) {
+  if (still.matches) return;
+  const n = Math.min(sentence.length, Math.floor((now - writeStart) / 55) % (sentence.length + 110));
+  if (n !== typedCount) { typedCount = n; typedEls.forEach(el => el.textContent = sentence.slice(0, n)); }
+}
+
+/* Phone follows the pointer a little */
+const stick = $(".stick");
+stick.addEventListener("pointermove", e => {
+  if (still.matches || e.pointerType === "touch") return;
+  const r = rect(stagePhone);
+  const dx = clamp((e.clientX - r.left - r.width / 2) / r.width, -1, 1), dy = clamp((e.clientY - r.top - r.height / 2) / r.height, -1, 1);
+  stagePhone.style.setProperty("--ry", (dx * 9).toFixed(2) + "deg");
+  stagePhone.style.setProperty("--rx", (-dy * 5).toFixed(2) + "deg");
+});
+stick.addEventListener("pointerleave", () => { stagePhone.style.setProperty("--ry", "0deg"); stagePhone.style.setProperty("--rx", "0deg"); });
+
+/* Tangle to one clear line */
+const tangle = $(".tangle"), knot = $("#knot");
+const straight = Array.from({ length: 150 }, (_, i) => [18 + i / 149 * 268, 46]);
+let tangled = null, knotFrame = 0, seed = 3;
+function makeKnot() {
+  const r = rng(seed += 7), a = r() * 6, b = r() * 6, c = r() * 6, f1 = 19 + r() * 7, f2 = 27 + r() * 9, f3 = 7 + r() * 5;
+  return straight.map(([x, y], i) => {
+    const u = i / 149, env = Math.pow(Math.sin(Math.PI * u), .6);
+    return [x + 34 * env * Math.sin(u * f1 + a), y + 40 * env * Math.sin(u * f2 + b) * Math.cos(u * f3 + c)];
+  });
+}
+const drawKnot = m => knot.setAttribute("d", "M" + tangled.map((p, i) => `${(p[0] + (straight[i][0] - p[0]) * m).toFixed(1)} ${(p[1] + (straight[i][1] - p[1]) * m).toFixed(1)}`).join("L"));
+function untangle(delay = 0) {
+  cancelAnimationFrame(knotFrame);
+  tangle.classList.remove("clear");
+  if (still.matches) { drawKnot(1); tangle.classList.add("clear"); return; }
+  const from = performance.now() + delay;
+  const tick = now => {
+    const p = clamp((now - from) / 1500);
+    drawKnot(p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    if (p < 1) knotFrame = requestAnimationFrame(tick); else tangle.classList.add("clear");
+  };
+  drawKnot(0);
+  knotFrame = requestAnimationFrame(tick);
+}
+tangled = makeKnot(); drawKnot(0);
+new IntersectionObserver((entries, o) => { if (entries[0].isIntersecting) { untangle(350); o.disconnect(); } }, { threshold: .6 }).observe(tangle);
+$$(".chips button").forEach(b => b.addEventListener("click", () => {
+  $$(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#s").textContent = b.dataset.s; $("#i").textContent = b.dataset.i;
+  const out = $("#out"); out.classList.remove("in"); void out.offsetWidth; out.classList.add("in");
+  tangled = makeKnot(); untangle(200);
+}));
+
+/* Pricing */
+const toggle = $(".toggle"), billing = $$("button", toggle);
+billing.forEach((b, i) => b.addEventListener("click", () => {
+  if (b.getAttribute("aria-pressed") === "true") return;
+  billing.forEach(x => x.setAttribute("aria-pressed", x === b));
+  toggle.dataset.i = i;
+  $("#pp").textContent = b.dataset.p; $("#pu").textContent = b.dataset.u; $("#pn").textContent = b.dataset.n;
+  if (!still.matches) [$("#pp"), $("#pn")].forEach(el => el.animate([{ opacity: 0, translate: "0 12px", filter: "blur(6px)" }, { opacity: 1, translate: "0 0", filter: "blur(0)" }], { duration: 480, easing: "cubic-bezier(.2,.7,.2,1)" }));
+}));
+
+/* Menu */
+const menu = $("#menu"), menuBtn = $("#menu-btn");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  root.style.overflow = open ? "hidden" : "";
+}
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
+wide.addEventListener("change", () => setMenu(false));
+
+/* Theme */
+const themeBtn = $("#theme");
+function setTheme(mode) {
+  root.dataset.mode = mode;
+  themeBtn.setAttribute("aria-label", mode === "light" ? "Switch to dark theme" : "Switch to light theme");
+  $('meta[name="theme-color"]').content = mode === "light" ? "#f4f6f1" : "#0b1122";
+  motes && motes.theme();
+  dirty = true;
+}
+themeBtn.addEventListener("click", () => {
+  const next = root.dataset.mode === "light" ? "dark" : "light";
+  setTheme(next);
+  try { localStorage.setItem("serevo-theme", next); } catch (e) {}
+});
+setTheme(root.dataset.mode);
+
+/* A greeting that knows the time of day */
+const hour = new Date().getHours();
+$("#greet").textContent = hour < 5 ? "Up late?" : hour < 12 ? "Good morning." : hour < 17 ? "Good afternoon." : hour < 22 ? "Good evening." : "Winding down?";
+root.dataset.tod = hour < 5 || hour >= 22 ? "night" : hour < 12 ? "morning" : hour < 17 ? "day" : "evening";
+$("#year").textContent = new Date().getFullYear();
+
+/* Pointer pushes the motes; a tap sends a ripple */
+if (matchMedia("(pointer: fine)").matches) {
+  addEventListener("pointermove", e => { pointer[0] = e.clientX; pointer[1] = e.clientY; pointerGoal = 1; }, { passive: true });
+  document.addEventListener("pointerleave", () => pointerGoal = 0);
+}
+addEventListener("pointerdown", e => {
+  if (still.matches || e.target.closest("a,button,summary,dialog,.phone,.start,.plan,.nav,.menu,.legal-full")) return;
+  ripple = [e.clientX, e.clientY, 0, performance.now()];
+}, { passive: true });
+
+/* ================= One quiet minute ================= */
+const dlg = $("#session"), sPhase = $("#s-phase"), sCount = $("#s-count"), sRound = $("#s-round"),
+      sProg = $("#s-prog"), sDone = $("#s-done"), sOrb = $("#s-orb"), sSound = $("#s-sound");
+const RING = TAU * 99;
+const PATTERNS = {
+  box:   { rounds: 4, steps: [["Breathe in", 4, 0, 1], ["Hold", 4, 1, 1], ["Breathe out", 4, 1, 0], ["Hold", 4, 0, 0]] },
+  relax: { rounds: 3, steps: [["Breathe in", 4, 0, 1], ["Hold", 7, 1, 1], ["Breathe out", 8, 1, 0]] }
+};
+let pattern = "box", session = null, audio = null, wake = null;
+sProg.style.strokeDasharray = RING;
+
+function begin() {
+  session = { p: PATTERNS[pattern], start: performance.now() + 3000, id: -1, done: false };
+  sDone.hidden = true;
+  sPhase.textContent = "Settle in";
+  sRound.textContent = `Round 1 of ${session.p.rounds}`;
+  sProg.style.strokeDashoffset = RING;
+}
+function openSession() {
+  if (dlg.open) return;
+  setMenu(false);
+  dlg.showModal();
+  dlg.prepend(canvas);                 // the same light moves into the session
+  root.classList.add("in-session");
+  begin();
+  motes && motes.resize();
+  navigator.wakeLock?.request("screen").then(l => { if (dlg.open) wake = l; else l.release(); }, () => {});
+}
+dlg.addEventListener("close", () => {
+  sky.after(canvas);
+  root.classList.remove("in-session");
+  setSound(false);
+  wake?.release().catch(() => {});
+  wake = null; session = null; dirty = true; pair = -1;
+});
+$$("[data-breathe]").forEach(b => b.addEventListener("click", openSession));
+$("#s-close").addEventListener("click", () => dlg.close());
+$("#s-again").addEventListener("click", () => { begin(); $("#s-close").focus(); });
+$$("[data-pattern]").forEach(b => b.addEventListener("click", () => {
+  pattern = b.dataset.pattern;
+  $$("[data-pattern]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  begin();
+}));
+
+/* Soft, generated sound: a tide that follows the breath. Off until asked for. */
+function setSound(on) {
+  if (on && !audio) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC(), out = ac.createGain();
+    out.gain.value = 0; out.connect(ac.destination);
+    const len = ac.sampleRate * 6, fade = ac.sampleRate, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0, v = 0; i < len; i++) { v = (v + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3.2; }
+    for (let i = 0; i < fade; i++) { const k = i / fade; d[i] = d[i] * k + d[len - fade + i] * (1 - k); }
+    const tide = ac.createBufferSource(), low = ac.createBiquadFilter(), air = ac.createGain();
+    tide.buffer = buf; tide.loop = true; tide.loopEnd = (len - fade) / ac.sampleRate;
+    low.type = "lowpass"; low.frequency.value = 300; air.gain.value = .06;
+    tide.connect(low).connect(air).connect(out); tide.start();
+    [[174.61, .03], [261.63, .016], [329.63, .009]].forEach(([f, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = f; g.gain.value = v; o.connect(g).connect(out); o.start();
+    });
+    out.gain.setTargetAtTime(.9, ac.currentTime, .8);
+    audio = { ac, out, low, air };
+  } else if (!on && audio) {
+    const { ac, out } = audio;
+    out.gain.setTargetAtTime(0, ac.currentTime, .12);
+    setTimeout(() => ac.close(), 700);
+    audio = null;
+  }
+  sSound.setAttribute("aria-pressed", !!audio);
+  sSound.textContent = audio ? "Sound on" : "Sound off";
+}
+function chime(step) {
+  if (!audio) return;
+  const { ac, out } = audio, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.frequency.value = [523.25, 440, 392, 440][step % 4];
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(.085, t + .03);
+  g.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
+  o.connect(g).connect(out); o.start(t); o.stop(t + 2);
+}
+sSound.addEventListener("click", () => { setSound(!audio); chime(0); });
+
+function tickSession(now) {
+  const { p } = session;
+  const cycle = p.steps.reduce((a, s) => a + s[1], 0), total = cycle * p.rounds, el = (now - session.start) / 1000;
+  let b;
+  if (el < 0) { setText(sCount, Math.ceil(-el)); b = .08; }
+  else if (el >= total) {
+    if (!session.done) { session.done = true; sDone.hidden = false; sProg.style.strokeDashoffset = 0; setText(sCount, ""); chime(0); $("#s-again").focus(); }
+    b = .45;
+  } else {
+    let t = el % cycle, k = 0;
+    while (t >= p.steps[k][1]) { t -= p.steps[k][1]; k++; }
+    const [name, dur, from, to] = p.steps[k], round = Math.floor(el / cycle), id = round * 10 + k;
+    if (id !== session.id) { session.id = id; sPhase.textContent = name; sRound.textContent = `Round ${round + 1} of ${p.rounds}`; chime(k); }
+    setText(sCount, Math.floor(t) + 1);
+    sProg.style.strokeDashoffset = RING * (1 - el / total);
+    b = from + (to - from) * (1 - Math.cos(Math.PI * t / dur)) / 2;
+  }
+  sOrb.style.setProperty("--b", b.toFixed(3));
+  if (audio) {
+    const t = audio.ac.currentTime;
+    audio.low.frequency.setTargetAtTime(240 + 760 * b, t, .12);
+    audio.air.gain.setTargetAtTime(.05 + .2 * b, t, .12);
+  }
+  return b;
+}
+
+/* ================= The single animation loop ================= */
+let lastScroll = -1, phaseNow = -1;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const k = 1 - Math.pow(.86, Math.min(3, (now - prevFrame) / 16.7));
+  prevFrame = now;
+  const calm = still.matches, secs = (now - t0) / 1000, time = calm ? 0 : secs;
+
+  /* box breathing: 4 in, 4 hold, 4 out, 4 hold */
+  const c = secs % 16, ph = Math.floor(c / 4), e = (1 - Math.cos(Math.PI * (c % 4) / 4)) / 2;
+  const breath = calm ? .6 : [e, 1, 1 - e, 0][ph];
+  if (ph !== phaseNow) { phaseNow = ph; heroPhase.textContent = NAMES[ph]; phaseEls.forEach(x => x.textContent = NAMES[ph]); }
+  setText(heroCount, Math.floor(c % 4) + 1);
+  if (!calm) breatheScreens.forEach(s => s.style.setProperty("--b", breath.toFixed(3)));
+
+  pointer[2] += (pointerGoal - pointer[2]) * k * .6;
+  if (ripple) { ripple[2] = (now - ripple[3]) / 1000; if (ripple[2] > 1.6) ripple = null; }
+
+  if (dlg.open) {
+    const b = tickSession(now);
+    if (motes) {
+      const r = rect(sOrb), s = Math.min(r.width, r.height) * .47, box = [...centre(r), s, s];
+      motes.draw({ a: S.ORB, b: S.ORB, boxA: box, boxB: box, fadeA: 1, fadeB: 1, mix: 0, time, breath: calm ? .55 : b, mouse: pointer, ripple: [0, 0, 9] });
+    }
+    return;
+  }
+
+  const moved = scrollY !== lastScroll || dirty;
+  if (moved) { lastScroll = scrollY; paintSay(); paintRhythm(); }
+  paintTyping(now);
+  if (!calm || moved) renderScroll(now, time, breath, k);
+  dirty = false;
+}
+addEventListener("resize", () => { motes && motes.resize(); dirty = true; });
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
 </html>
